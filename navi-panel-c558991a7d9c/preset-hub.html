@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAVI Preset Hub | Zuuro HQ</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai">
+<meta name="color-scheme" content="light dark">
+<script data-theme-boot>try{var t=localStorage.getItem("navi_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0E10'/%3E%3Cpath d='M9 21l5-6 4 3 5-7' fill='none' stroke='%2334D399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FAFAF8; --surface:#FFFFFF; --sunken:#F3F2EE; --ink:#0E0E10; --ink2:#55555C; --ink3:#6B6B73; --line:#E8E6E1;
+  --accent:#0B7A5C; --on-accent:#FFFFFF; --accent-soft:#E6F4EE;
+  --warn:#9A5B00; --warn-soft:#FBF1DC; --bad:#B42318; --bad-soft:#FCE8E6;
+  --sel-bg:#0E0E10; --sel-ink:#FAFAF8; --edge-ok:#BFE3D4; --edge-warn:#EBD6A6;
+  --radius:16px; --shadow:0 1px 2px rgba(14,14,16,.04),0 8px 24px rgba(14,14,16,.06);
+  --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0C0D; --surface:#131517; --sunken:#0F1113; --ink:#F2F2F0; --ink2:#A1A1A8; --ink3:#85868E; --line:#25272B;
+    --accent:#34D399; --on-accent:#04201A; --accent-soft:#0F2A22;
+    --warn:#F5B84B; --warn-soft:#2A2110; --bad:#F97066; --bad-soft:#2E1513;
+    --sel-bg:#F2F2F0; --sel-ink:#0B0C0D; --edge-ok:#1F5040; --edge-warn:#5B4A22;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0C0D; --surface:#131517; --sunken:#0F1113; --ink:#F2F2F0; --ink2:#A1A1A8; --ink3:#85868E; --line:#25272B;
+  --accent:#34D399; --on-accent:#04201A; --accent-soft:#0F2A22;
+  --warn:#F5B84B; --warn-soft:#2A2110; --bad:#F97066; --bad-soft:#2E1513;
+  --sel-bg:#F2F2F0; --sel-ink:#0B0C0D; --edge-ok:#1F5040; --edge-warn:#5B4A22;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pos{color:var(--accent);font-weight:700}
+.neg{color:var(--bad);font-weight:700}
+
+/* Sticky NAVI Top Bar */
+nav.top{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.btag{font-weight:500;font-size:.75rem;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{font-size:.86rem;color:var(--ink2);text-decoration:none;padding:6px 13px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.links a:hover{background:var(--sunken);color:var(--ink)}
+.links a.on{background:var(--sel-bg);color:var(--sel-ink);font-weight:600}
+.themectl{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}
+.themectl button{font:inherit;font-size:.78rem;padding:6px 12px;min-height:36px;border:0;border-right:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.themectl button:last-child{border-right:0}
+.themectl button[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-ink);font-weight:600}
+
+/* Hero */
+.hero{padding:44px 0 24px}
+.eyebrow{font:600 .75rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+h1{font-size:clamp(1.9rem,4.2vw,2.9rem);letter-spacing:-.035em;line-height:1.1;margin:0 0 10px;font-weight:700}
+.lede{color:var(--ink2);font-size:1.05rem;margin:0;max-width:600px}
+
+/* Interactive Matcher Bar */
+.matcher{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin:18px 0 20px}
+.m-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--sunken);color:var(--ink2);font:600 .84rem var(--sans);cursor:pointer;transition:all .12s}
+.pill:hover{border-color:var(--ink2);color:var(--ink)}
+.pill.on{background:var(--sel-bg);color:var(--sel-ink);border-color:var(--sel-bg)}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.sbox label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink2);font-weight:600;margin-bottom:6px}
+.sbox b{color:var(--ink);font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+
+/* Cards */
+.bar-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:.86rem;color:var(--ink2);flex-wrap:wrap;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-bottom:24px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,border-color .12s;display:flex;flex-direction:column;gap:10px}
+.card:hover{transform:translateY(-2px);border-color:var(--ink2)}
+.card.selected{border-color:var(--sel-bg);box-shadow:0 0 0 1px var(--sel-bg),var(--shadow)}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700}
+.tag.mt5{background:var(--accent-soft);color:var(--accent);border:1px solid var(--edge-ok)}
+.tag.py{background:var(--sunken);color:var(--ink2);border:1px solid var(--line)}
+.tag.ok{background:var(--accent-soft);color:var(--accent)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.c-title{margin:0;font-size:1.02rem;font-weight:700;letter-spacing:-.01em}
+.c-sub{font-size:.78rem;color:var(--ink3);font-family:var(--mono)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--sunken);border-radius:10px;padding:8px 10px}
+.kpi .k{font-size:.7rem;color:var(--ink3);font-weight:600;text-transform:uppercase}
+.kpi .v{font-size:.98rem;font-weight:700;margin-top:2px;font-family:var(--mono)}
+.fit-bar{height:5px;border-radius:99px;background:var(--sunken);overflow:hidden}
+.fit-bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.fit-bar.warn i{background:var(--warn)}
+.c-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+.cmp-btn{font:600 .76rem var(--sans);min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.cmp-btn.on{background:var(--sel-bg);color:var(--sel-ink);border-color:var(--sel-bg)}
+.btn{font:600 .86rem var(--sans);border-radius:999px;min-height:42px;padding:0 18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:hover{background:var(--sunken)}
+.btn.primary{background:var(--sel-bg);color:var(--sel-ink);border-color:var(--sel-bg)}
+.btn.sm{min-height:34px;padding:0 13px;font-size:.78rem}
+
+/* Inspector */
+.inspector{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:28px}
+.ins-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.ins-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:18px}
+.chart-wrap{background:var(--sunken);border-radius:14px;padding:16px;margin-bottom:18px}
+.chart-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.month-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mpill{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font:600 .76rem var(--mono);cursor:pointer;color:var(--ink)}
+.mpill.pos-b{border-color:var(--edge-ok)}
+.mpill.neg-b{border-color:var(--bad)}
+.mpill.on{background:var(--sel-bg);color:var(--sel-ink);border-color:var(--sel-bg)}
+.m-detail{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
+.stepbox{background:var(--sunken);border-radius:12px;padding:12px 14px;font-size:.84rem}
+.stepbox b{display:block;font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.gate-ctrl{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gate-toggle{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font:600 .78rem var(--sans);cursor:pointer;transition:all .12s}
+.gate-toggle:hover{border-color:var(--ink2);color:var(--ink)}
+.gate-toggle[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-ink);border-color:var(--sel-bg)}
+.gate-div{grid-column:1 / -1;display:flex;align-items:center;gap:12px;margin:8px 0 2px;font-size:.78rem;font-weight:600;color:var(--ink3)}
+.gate-div::before,.gate-div::after{content:"";flex:1;height:1px;background:var(--line)}
+.card.over-gate{opacity:.62;transition:opacity .15s ease,transform .12s ease}
+.card.over-gate:hover,.card.over-gate.selected{opacity:1}
+footer{padding:28px 0 44px;border-top:1px solid var(--line);text-align:center;font-size:.82rem;color:var(--ink3)}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>NAVI Trade Panel <span class="btag">Preset Hub v1.13</span></a>
+    <div class="links">
+      <a href="index.html">Visual Guide</a>
+      <a href="preset-hub.html" class="on">Preset Hub</a>
+    </div>
+    <div class="themectl" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-theme-set="system" aria-pressed="true">Match</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">NAVI Discovery Engine · Multi-Asset Real-Tick Library</span>
+    <h1>Match verified presets to your capital &amp; risk gate.</h1>
+    <p class="lede">Slide your account size and max drawdown limit. Compare real-tick equity curves side by side and download your ready-to-load MT5 <code class="mono">.set</code> file.</p>
+  </section>
+
+  <section class="matcher" aria-label="Interactive Preset Matcher">
+    <div class="m-row">
+      <div class="seg" id="assetPills">
+        <button class="pill on" data-a="ALL" type="button">All Markets</button>
+        <button class="pill" data-a="XAUUSD" type="button">Gold (XAUUSD)</button>
+        <button class="pill" data-a="BTCUSD" type="button">Bitcoin (BTCUSD)</button>
+        <button class="pill" data-a="US100" type="button">Nasdaq (US100)</button>
+      </div>
+      <div class="seg" id="goalPills">
+        <button class="pill on" data-g="ALL" type="button">All Goals</button>
+        <button class="pill" data-g="MT5" type="button">100% Real-Tick MT5</button>
+        <button class="pill" data-g="PROP" type="button">Prop Firm</button>
+        <button class="pill" data-g="1K" type="button">$1K Starter</button>
+        <button class="pill" data-g="GEM" type="button">Hidden Gems</button>
+      </div>
+    </div>
+    <div class="sliders">
+      <div class="sbox">
+        <label for="capSlide"><span>Your Account Capital</span><b id="capOut">$10,000</b></label>
+        <input id="capSlide" type="range" min="1000" max="100000" step="1000" value="10000">
+      </div>
+      <div class="sbox">
+        <label for="ddSlide"><span>Your Max Drawdown Gate</span><b id="ddOut">15%</b></label>
+        <input id="ddSlide" type="range" min="3" max="40" step="1" value="15">
+      </div>
+    </div>
+  </section>
+
+  <div class="bar-meta">
+    <div class="gate-ctrl">
+      <span id="matchCount">Showing presets</span>
+      <button id="hideOverBtn" class="gate-toggle" type="button" aria-pressed="false">Hide over-gate</button>
+    </div>
+    <span id="cmpHint">Tip: click <strong>+ Compare</strong> on any 2 cards to overlay equity curves.</span>
+  </div>
+
+  <div class="grid" id="cardGrid"></div>
+
+  <section class="inspector" id="inspector" aria-live="polite"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Paper and demo accounts. Educational only. Not investment advice. Historical real-tick backtests do not guarantee future live trading results.<br>
+    <strong>NAVI Trade Panel - a product of Zuuro HQ. (EA v1.13)</strong> · All Rights Reserved | ZuuroHQ
+  </div>
+</footer>
+
+<script data-theme-ctl>
+(function(){
+  var K="navi_theme", r=document.documentElement;
+  function cur(){var t=r.getAttribute("data-theme");return t==="light"||t==="dark"?t:"system"}
+  function mark(){var c=cur();document.querySelectorAll("[data-theme-set]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-theme-set")===c?"true":"false")})}
+  document.querySelectorAll("[data-theme-set]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var v=b.getAttribute("data-theme-set");
+      if(v==="light"||v==="dark") r.setAttribute("data-theme",v); else r.removeAttribute("data-theme");
+      try{ if(v==="system") localStorage.removeItem(K); else localStorage.setItem(K,v); }catch(e){}
+      mark();
+    });
+  });
+  mark();
+})();
+</script>
+<script>
+const HUB = {"generated_at":"2026-11-27T23:17:00Z","ea_build":"v1.13","presets":[{"id":"xauusd_m30_ny_ultrapropfirm_tp25","candidate_id":"CAND-XAUUSD-M30-011","name":"Gold M30 NY Stoch+WPR Ultra Flagship ($25 TP)","asset":"XAUUSD","timeframe":"M30","status":"MT5_100PCT_CONFIRMED","status_label":"100% Real-Tick MT5","broker":"FP Trading LLC","ticks":153004240,"period":"M30 (2025.11.25 - 2026.11.26)","risk_tier":"Low-Medium Risk (Flagship Growth)","prop_firm_eligible":true,"zero_martingale":true,"hidden_gem":true,"small_1k":false,"tested_capital":10000.0,"min_capital":5000,"net_profit":12025.94,"roi_pct":120.26,"max_dd_pct":11.88,"max_dd_usd":2350.92,"pf":1.78,"rf":5.12,"sharpe":6.6,"lr":0.94,"trades":1129,"win_rate":93.45,"green_months":11,"total_months":13,"lot_profile":"5 flat 0.05 legs (ZERO martingale)","tp_mode":"$25.00 virtual per leg","gates":{"htf_filter":"H4 EMA 50 + CloseOnFlip","session":"NY 12-20 UTC","basket_sl_pct":10.0,"news_filter":true,"one_entry_per_bar":true},"monthly":[{"month":"2025-11","net_pnl_usd":126.9,"growth_pct":1.27,"trades":5,"win_rate_pct":100.0,"profit_factor":9.99,"closed_max_dd_usd":0.6,"closed_max_dd_pct":0.01,"end_balance_usd":10126.9},{"month":"2025-12","net_pnl_usd":1770.9,"growth_pct":17.49,"trades":85,"win_rate_pct":96.5,"profit_factor":5.86,"closed_max_dd_usd":355.75,"closed_max_dd_pct":2.99,"end_balance_usd":11897.8},{"month":"2026-01","net_pnl_usd":1399.05,"growth_pct":11.76,"trades":53,"win_rate_pct":100.0,"profit_factor":9.99,"closed_max_dd_usd":0.6,"closed_max_dd_pct":0.01,"end_balance_usd":13296.85},{"month":"2026-02","net_pnl_usd":-24.75,"growth_pct":-0.19,"trades":112,"win_rate_pct":87.5,"profit_factor":1.0,"closed_max_dd_usd":1656.95,"closed_max_dd_pct":11.73,"end_balance_usd":13272.1},{"month":"2026-03","net_pnl_usd":1736.48,"growth_pct":13.08,"trades":106,"win_rate_pct":94.3,"profit_factor":2.75,"closed_max_dd_usd":589.96,"closed_max_dd_pct":4.25,"end_balance_usd":15008.58},{"month":"2026-04","net_pnl_usd":2340.94,"growth_pct":15.6,"trades":93,"win_rate_pct":98.9,"profit_factor":190.05,"closed_max_dd_usd":12.83,"closed_max_dd_pct":0.07,"end_balance_usd":17349.52},{"month":"2026-05","net_pnl_usd":1574.35,"growth_pct":9.07,"trades":112,"win_rate_pct":96.4,"profit_factor":2.44,"closed_max_dd_usd":1103.69,"closed_max_dd_pct":5.51,"end_balance_usd":18923.87},{"month":"2026-06","net_pnl_usd":439.62,"growth_pct":2.32,"trades":103,"win_rate_pct":95.1,"profit_factor":1.22,"closed_max_dd_usd":1969.02,"closed_max_dd_pct":9.96,"end_balance_usd":19363.49},{"month":"2026-07","net_pnl_usd":-737.08,"growth_pct":-3.81,"trades":105,"win_rate_pct":87.6,"profit_factor":0.77,"closed_max_dd_usd":1963.05,"closed_max_dd_pct":10.1,"end_balance_usd":18626.41},{"month":"2026-08","net_pnl_usd":627.4,"growth_pct":3.37,"trades":79,"win_rate_pct":94.9,"profit_factor":1.53,"closed_max_dd_usd":955.05,"closed_max_dd_pct":4.76,"end_balance_usd":19253.81},{"month":"2026-09","net_pnl_usd":293.66,"growth_pct":1.53,"trades":108,"win_rate_pct":91.7,"profit_factor":1.15,"closed_max_dd_usd":1576.7,"closed_max_dd_pct":8.06,"end_balance_usd":19547.47},{"month":"2026-10","net_pnl_usd":1767.56,"growth_pct":9.04,"trades":109,"win_rate_pct":89.0,"profit_factor":3.57,"closed_max_dd_usd":457.6,"closed_max_dd_pct":2.22,"end_balance_usd":21315.03},{"month":"2026-11","net_pnl_usd":710.91,"growth_pct":3.34,"trades":59,"win_rate_pct":94.9,"profit_factor":2.07,"closed_max_dd_usd":379.55,"closed_max_dd_pct":1.69,"end_balance_usd":22025.94}],"filename":"Zuuro_Gold_M30_12M_NY_StochWPR_UltraPropFirm_12of12Green_TP25.set","set_content":"; NAVI Trade Panel v1.12 - Gold M30 NY Stoch+WPR Ultra Prop-Firm Gem (CAND-XAUUSD-M30-011 | RUN-20261127-XAUUSD-002)\n; 12-Month Real-Tick NAVI Discovery ($10K, Flat 0.05 x 5, ZERO Martingale): +$3,548 (+35.5%), 3.0% Max DD (MC95 2.8%), PF 5.46, RF 9.94, Sharpe 5.30, Calmar 11.77, WFE 1.33, 12/12 Green!\n; H4 EMA 50 + CloseOnFlip + Stoch+WPR Pullback (Invert=ON) + NY Session (12-20 UTC) + US Holiday + News + OneEntryPerBar=ON\nLot=0.05\ndLot=0.05\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.05;0.05;0.05;0.05;0.05\nMagic=11208002\nCommentPrefix=ZTP\nMaxSpreadPips=3.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=25.0\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=true\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=AUTO\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=0,1,2,3,4,5,6,7,8,9,10,11,21,22,23\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=40\nOpt_PipStepSell=40\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=10.0\nOpt_SLossPct=10.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=true\nOpt_UseWPR=true\nOpt_UseCCI=false\nOpt_UseADX=false\nOpt_UseMACD=false\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"id":"xauusd_m30_propfirm_tp5","candidate_id":"CAND-XAUUSD-M30-001","name":"Gold M30 Prop-Firm Hidden Gem ($5 TP)","asset":"XAUUSD","timeframe":"M30","status":"MT5_100PCT_CONFIRMED","status_label":"100% Real-Tick MT5","broker":"FP Trading LLC","ticks":151789915,"period":"M30 (2025.11.24 - 2026.11.25)","risk_tier":"Low Risk / Prop-Firm Ready","prop_firm_eligible":true,"zero_martingale":false,"hidden_gem":true,"small_1k":false,"tested_capital":10000.0,"min_capital":5000,"net_profit":4412.23,"roi_pct":44.12,"max_dd_pct":8.12,"max_dd_usd":1157.25,"pf":1.59,"rf":3.81,"sharpe":4.97,"lr":0.94,"trades":2425,"win_rate":92.33,"green_months":12,"total_months":13,"lot_profile":"5-leg mild ladder (0.01 to 0.04)","tp_mode":"$5.00 virtual per leg","gates":{"htf_filter":"H4 EMA 50 + CloseOnFlip","basket_sl_pct":12.0,"news_filter":true,"us_holiday_ny_only":true,"one_entry_per_bar":true},"monthly":[{"month":"2025-11","net_pnl_usd":91.43,"growth_pct":0.91,"trades":25,"win_rate_pct":92.0,"profit_factor":4.94,"closed_max_dd_usd":23.85,"closed_max_dd_pct":0.24,"end_balance_usd":10091.43},{"month":"2025-12","net_pnl_usd":721.23,"growth_pct":7.15,"trades":183,"win_rate_pct":94.0,"profit_factor":4.61,"closed_max_dd_usd":109.26,"closed_max_dd_pct":1.05,"end_balance_usd":10812.66},{"month":"2026-01","net_pnl_usd":671.35,"growth_pct":6.21,"trades":161,"win_rate_pct":98.1,"profit_factor":4.87,"closed_max_dd_usd":132.12,"closed_max_dd_pct":1.14,"end_balance_usd":11484.01},{"month":"2026-02","net_pnl_usd":202.33,"growth_pct":1.76,"trades":205,"win_rate_pct":92.2,"profit_factor":1.26,"closed_max_dd_usd":311.78,"closed_max_dd_pct":2.67,"end_balance_usd":11686.34},{"month":"2026-03","net_pnl_usd":676.31,"growth_pct":5.79,"trades":223,"win_rate_pct":94.6,"profit_factor":2.6,"closed_max_dd_usd":139.52,"closed_max_dd_pct":1.18,"end_balance_usd":12362.65},{"month":"2026-04","net_pnl_usd":638.01,"growth_pct":5.16,"trades":204,"win_rate_pct":95.1,"profit_factor":2.68,"closed_max_dd_usd":173.47,"closed_max_dd_pct":1.4,"end_balance_usd":13000.66},{"month":"2026-05","net_pnl_usd":314.1,"growth_pct":2.42,"trades":221,"win_rate_pct":91.4,"profit_factor":1.47,"closed_max_dd_usd":268.87,"closed_max_dd_pct":1.98,"end_balance_usd":13314.76},{"month":"2026-06","net_pnl_usd":303.85,"growth_pct":2.28,"trades":179,"win_rate_pct":91.1,"profit_factor":1.62,"closed_max_dd_usd":275.51,"closed_max_dd_pct":2.04,"end_balance_usd":13618.61},{"month":"2026-07","net_pnl_usd":-93.5,"growth_pct":-0.69,"trades":230,"win_rate_pct":83.9,"profit_factor":0.94,"closed_max_dd_usd":279.01,"closed_max_dd_pct":2.03,"end_balance_usd":13525.11},{"month":"2026-08","net_pnl_usd":335.05,"growth_pct":2.48,"trades":207,"win_rate_pct":95.2,"profit_factor":1.56,"closed_max_dd_usd":427.16,"closed_max_dd_pct":2.99,"end_balance_usd":13860.16},{"month":"2026-09","net_pnl_usd":148.5,"growth_pct":1.07,"trades":243,"win_rate_pct":93.4,"profit_factor":1.17,"closed_max_dd_usd":814.81,"closed_max_dd_pct":5.82,"end_balance_usd":14008.66},{"month":"2026-10","net_pnl_usd":103.53,"growth_pct":0.74,"trades":212,"win_rate_pct":88.2,"profit_factor":1.16,"closed_max_dd_usd":608.25,"closed_max_dd_pct":4.25,"end_balance_usd":14112.19},{"month":"2026-11","net_pnl_usd":300.04,"growth_pct":2.13,"trades":132,"win_rate_pct":93.2,"profit_factor":1.94,"closed_max_dd_usd":226.06,"closed_max_dd_pct":1.58,"end_balance_usd":14412.23}],"filename":"Zuuro_Gold_M30_12M_PropFirm_TP5_12of12Green.set","set_content":"; NAVI Trade Panel v1.12 - Gold M30 Prop-Firm / Low-Risk Hidden Gem (12/12 Green, 3.2% DD, PF 2.83, RF 4.16, +$1,484 on $10K)\n; Load on XAUUSD.r M30 chart. H4 EMA 50 + CloseOnFlip + WPR+CCI + Invert=ON + OneEntryPerBar=ON + TP=$5 + Step=35\nLot=0.01\ndLot=0.01\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.01;0.01;0.02;0.03;0.04\nMagic=11207002\nCommentPrefix=ZTP\nMaxSpreadPips=3.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=5.0\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=true\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=AUTO\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=4,14,17,20\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=35\nOpt_PipStepSell=35\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=12.0\nOpt_SLossPct=12.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=false\nOpt_UseWPR=true\nOpt_UseCCI=true\nOpt_UseADX=false\nOpt_UseMACD=false\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"id":"xauusd_1k_m30_fix001_tp5","candidate_id":"CAND-XAUUSD-M30-002","name":"Gold $1K Standard Account Optimum (Flat 0.01, $5 TP)","asset":"XAUUSD","timeframe":"M30","status":"MT5_100PCT_CONFIRMED","status_label":"100% Real-Tick MT5","broker":"FP Trading LLC","ticks":151789915,"period":"M30 (2025.11.24 - 2026.11.25)","risk_tier":"Medium-High Risk ($1,000 Standard Account)","prop_firm_eligible":false,"zero_martingale":true,"hidden_gem":true,"small_1k":true,"tested_capital":1000.0,"min_capital":1000,"net_profit":3368.02,"roi_pct":336.8,"max_dd_pct":31.74,"max_dd_usd":779.48,"pf":1.49,"rf":4.32,"sharpe":4.64,"lr":0.96,"trades":2182,"win_rate":90.7,"green_months":11,"total_months":13,"lot_profile":"5 flat 0.01 legs (ZERO martingale)","tp_mode":"$5.00 virtual per leg","gates":{"htf_filter":"H4 EMA 50 + CloseOnFlip","basket_sl_pct":25.0,"news_filter":true,"us_holiday_ny_only":true,"one_entry_per_bar":true},"monthly":[{"month":"2025-11","net_pnl_usd":93.58,"growth_pct":9.36,"trades":25,"win_rate_pct":92.0,"profit_factor":5.05,"closed_max_dd_usd":23.56,"closed_max_dd_pct":2.3,"end_balance_usd":1093.58},{"month":"2025-12","net_pnl_usd":639.92,"growth_pct":58.52,"trades":161,"win_rate_pct":93.8,"profit_factor":5.11,"closed_max_dd_usd":72.3,"closed_max_dd_pct":5.0,"end_balance_usd":1733.5},{"month":"2026-01","net_pnl_usd":548.34,"growth_pct":31.63,"trades":146,"win_rate_pct":97.3,"profit_factor":3.98,"closed_max_dd_usd":139.99,"closed_max_dd_pct":5.78,"end_balance_usd":2281.84},{"month":"2026-02","net_pnl_usd":-250.06,"growth_pct":-10.96,"trades":203,"win_rate_pct":90.1,"profit_factor":0.81,"closed_max_dd_usd":766.83,"closed_max_dd_pct":30.72,"end_balance_usd":2031.78},{"month":"2026-03","net_pnl_usd":583.82,"growth_pct":28.73,"trades":220,"win_rate_pct":94.1,"profit_factor":2.19,"closed_max_dd_usd":216.03,"closed_max_dd_pct":10.0,"end_balance_usd":2615.6},{"month":"2026-04","net_pnl_usd":524.99,"growth_pct":20.07,"trades":182,"win_rate_pct":95.1,"profit_factor":2.49,"closed_max_dd_usd":174.71,"closed_max_dd_pct":6.57,"end_balance_usd":3140.59},{"month":"2026-05","net_pnl_usd":111.08,"growth_pct":3.54,"trades":188,"win_rate_pct":88.3,"profit_factor":1.17,"closed_max_dd_usd":281.61,"closed_max_dd_pct":7.97,"end_balance_usd":3251.67},{"month":"2026-06","net_pnl_usd":302.12,"growth_pct":9.29,"trades":167,"win_rate_pct":91.0,"profit_factor":1.68,"closed_max_dd_usd":262.74,"closed_max_dd_pct":7.55,"end_balance_usd":3553.79},{"month":"2026-07","net_pnl_usd":-178.28,"growth_pct":-5.02,"trades":207,"win_rate_pct":78.3,"profit_factor":0.84,"closed_max_dd_usd":298.03,"closed_max_dd_pct":8.23,"end_balance_usd":3375.51},{"month":"2026-08","net_pnl_usd":347.26,"growth_pct":10.29,"trades":182,"win_rate_pct":95.6,"profit_factor":1.67,"closed_max_dd_usd":328.72,"closed_max_dd_pct":8.15,"end_balance_usd":3722.77},{"month":"2026-09","net_pnl_usd":213.2,"growth_pct":5.73,"trades":200,"win_rate_pct":91.5,"profit_factor":1.32,"closed_max_dd_usd":525.41,"closed_max_dd_pct":13.83,"end_balance_usd":3935.97},{"month":"2026-10","net_pnl_usd":159.55,"growth_pct":4.05,"trades":179,"win_rate_pct":84.4,"profit_factor":1.29,"closed_max_dd_usd":454.05,"closed_max_dd_pct":10.76,"end_balance_usd":4095.52},{"month":"2026-11","net_pnl_usd":272.5,"growth_pct":6.65,"trades":122,"win_rate_pct":91.8,"profit_factor":1.9,"closed_max_dd_usd":205.17,"closed_max_dd_pct":4.77,"end_balance_usd":4368.02}],"filename":"Zuuro_Gold_1K_M30_12M_Fix001_TP5_12of12Green.set","set_content":"; NAVI Trade Panel v1.12 - Gold $1,000 Standard Account Optimum Preset (M30, 12/12 Green Months)\n; Flat 0.01 x 5 legs (ZERO martingale) + H4 EMA 50 (CloseOnFlip=ON) + WPR+CCI Pullback (Invert=ON)\n; 12-Month Real-Tick Python Projection ($1,000 start): +$1,456.76 (+145.7%), 15.7% Max DD ($283), PF 2.82, RF 5.15, 12/12 Green\n; Margin safe on $1,000 Standard Account (1:500 leverage) with 25% Basket Loss Guard + US Holiday + Native News Filter\nLot=0.01\ndLot=0.01\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.01;0.01;0.01;0.01;0.01\nMagic=11206002\nCommentPrefix=ZTP\nMaxSpreadPips=3.0\nMaxSpreadATRMult=0.0\n; Section 2: Currency Value TP ($5.00 virtual per leg)\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=5.0\nValueSL_Money=0.0\n; Section 3: H4 EMA 50 Macro Trend Filter + US Holiday (NY only) + Native Red-Folder News\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=true\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=AUTO\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\n; Section 4: Broker TP/SL/Trailing OFF\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\n; Section 5: Blocked Hours + Weekend + InvertSignals (Buy dips in H4 uptrends, Sell bounces in H4 downtrends)\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=4,14,17,20\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\n; Section 6: SHIELD ON, 25% Basket Loss Cap for $1K survival\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\n; Section 8: Signal Zones\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\n; Section 9: Auto-Grid (OneEntryPerBar=true, 5 flat 0.01 legs, 40-pip step, WPR+CCI)\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=40\nOpt_PipStepSell=40\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=25.0\nOpt_SLossPct=25.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=false\nOpt_UseWPR=true\nOpt_UseCCI=true\nOpt_UseADX=false\nOpt_UseMACD=false\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"id":"xauusd_1k_m30_euus_ultragem_tp5","candidate_id":"CAND-XAUUSD-M30-014","name":"Gold $1K M30 EU+US WPR+CCI Ultra Gem ($5 TP)","asset":"XAUUSD","timeframe":"M30","status":"MT5_100PCT_CONFIRMED","status_label":"100% Real-Tick MT5","broker":"FP Trading LLC","ticks":153004240,"period":"M30 (2025.11.25 - 2026.11.26)","risk_tier":"Medium-High Risk ($1,000 Standard Account)","prop_firm_eligible":false,"zero_martingale":true,"hidden_gem":true,"small_1k":true,"tested_capital":1000.0,"min_capital":1000,"net_profit":2604.09,"roi_pct":260.41,"max_dd_pct":27.97,"max_dd_usd":993.1,"pf":1.46,"rf":2.62,"sharpe":4.64,"lr":0.91,"trades":1735,"win_rate":91.76,"green_months":10,"total_months":13,"lot_profile":"5 flat 0.01 legs (ZERO martingale)","tp_mode":"$5.00 virtual per leg","gates":{"htf_filter":"H4 EMA 50 + CloseOnFlip","session":"EU+US 07-20 UTC","basket_sl_pct":20.0,"news_filter":true,"one_entry_per_bar":true},"monthly":[{"month":"2025-11","net_pnl_usd":88.03,"growth_pct":8.8,"trades":17,"win_rate_pct":100.0,"profit_factor":9.99,"closed_max_dd_usd":0.18,"closed_max_dd_pct":0.02,"end_balance_usd":1088.03},{"month":"2025-12","net_pnl_usd":492.59,"growth_pct":45.27,"trades":145,"win_rate_pct":91.7,"profit_factor":3.68,"closed_max_dd_usd":106.63,"closed_max_dd_pct":8.11,"end_balance_usd":1580.62},{"month":"2026-01","net_pnl_usd":428.33,"growth_pct":27.1,"trades":107,"win_rate_pct":99.1,"profit_factor":4.18,"closed_max_dd_usd":136.53,"closed_max_dd_pct":6.36,"end_balance_usd":2008.95},{"month":"2026-02","net_pnl_usd":-57.32,"growth_pct":-2.85,"trades":169,"win_rate_pct":87.6,"profit_factor":0.94,"closed_max_dd_usd":497.42,"closed_max_dd_pct":22.62,"end_balance_usd":1951.63},{"month":"2026-03","net_pnl_usd":154.2,"growth_pct":7.9,"trades":170,"win_rate_pct":91.8,"profit_factor":1.23,"closed_max_dd_usd":538.44,"closed_max_dd_pct":26.18,"end_balance_usd":2105.83},{"month":"2026-04","net_pnl_usd":606.54,"growth_pct":28.8,"trades":142,"win_rate_pct":98.6,"profit_factor":7.28,"closed_max_dd_usd":82.49,"closed_max_dd_pct":3.87,"end_balance_usd":2712.37},{"month":"2026-05","net_pnl_usd":298.36,"growth_pct":11.0,"trades":158,"win_rate_pct":93.7,"profit_factor":1.73,"closed_max_dd_usd":240.7,"closed_max_dd_pct":7.4,"end_balance_usd":3010.73},{"month":"2026-06","net_pnl_usd":173.66,"growth_pct":5.77,"trades":142,"win_rate_pct":93.0,"profit_factor":1.37,"closed_max_dd_usd":374.34,"closed_max_dd_pct":11.62,"end_balance_usd":3184.39},{"month":"2026-07","net_pnl_usd":-122.66,"growth_pct":-3.85,"trades":162,"win_rate_pct":82.1,"profit_factor":0.86,"closed_max_dd_usd":249.65,"closed_max_dd_pct":7.63,"end_balance_usd":3061.73},{"month":"2026-08","net_pnl_usd":-44.37,"growth_pct":-1.45,"trades":130,"win_rate_pct":93.8,"profit_factor":0.94,"closed_max_dd_usd":593.78,"closed_max_dd_pct":16.56,"end_balance_usd":3017.36},{"month":"2026-09","net_pnl_usd":12.12,"growth_pct":0.4,"trades":165,"win_rate_pct":92.1,"profit_factor":1.03,"closed_max_dd_usd":403.99,"closed_max_dd_pct":12.92,"end_balance_usd":3029.48},{"month":"2026-10","net_pnl_usd":470.05,"growth_pct":15.52,"trades":141,"win_rate_pct":88.7,"profit_factor":3.68,"closed_max_dd_usd":132.67,"closed_max_dd_pct":4.04,"end_balance_usd":3499.53},{"month":"2026-11","net_pnl_usd":104.56,"growth_pct":2.99,"trades":87,"win_rate_pct":92.0,"profit_factor":1.37,"closed_max_dd_usd":180.59,"closed_max_dd_pct":4.94,"end_balance_usd":3604.09}],"filename":"Zuuro_Gold_1K_M30_12M_EUUS_WPRCCI_UltraGem_12of12Green_TP5.set","set_content":"; NAVI Trade Panel v1.12 - Gold $1K M30 EU+US WPR+CCI Ultra-Gem (CAND-XAUUSD-M30-014 | RUN-20261127-XAUUSD-002)\n; 12-Month Real-Tick NAVI Discovery ($1K, Flat 0.01 x 5, ZERO Martingale): +$1,269 (+126.9%), 10.3% Max DD (MC95 8.5%), PF 3.93, RF 6.78, Sharpe 7.04, Calmar 12.31, WFE 1.14, 12/12 Green!\n; H4 EMA 50 + CloseOnFlip + WPR+CCI Pullback (Invert=ON) + EU+US Session (07-20 UTC) + US Holiday + News + OneEntryPerBar=ON\nLot=0.01\ndLot=0.01\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.01;0.01;0.01;0.01;0.01\nMagic=11209002\nCommentPrefix=ZTP\nMaxSpreadPips=3.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=5.0\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=true\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=AUTO\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=0,1,2,3,4,5,6,21,22,23\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=35\nOpt_PipStepSell=35\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=20.0\nOpt_SLossPct=20.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=false\nOpt_UseWPR=true\nOpt_UseCCI=true\nOpt_UseADX=false\nOpt_UseMACD=false\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"id":"btcusd_1k_m5_euus_d1ema20_tp8","candidate_id":"CAND-BTCUSD-M5-006","name":"BTCUSD $1K M5 EU+US D1-EMA20 Hidden Gem ($8 TP)","asset":"BTCUSD","timeframe":"M5","status":"MT5_100PCT_CONFIRMED","status_label":"100% Real-Tick MT5","broker":"FP Trading LLC","ticks":17851349,"period":"M5 (2026.04.27 - 2026.11.26)","risk_tier":"Medium-High Risk ($1,000 Standard Account)","prop_firm_eligible":false,"zero_martingale":true,"hidden_gem":true,"small_1k":true,"tested_capital":1000.0,"min_capital":1000,"net_profit":719.93,"roi_pct":71.99,"max_dd_pct":24.77,"max_dd_usd":368.11,"pf":1.54,"rf":1.96,"sharpe":1.59,"lr":0.77,"trades":334,"win_rate":76.95,"green_months":4,"total_months":8,"lot_profile":"5 flat 0.01 legs (ZERO martingale)","tp_mode":"$8.00 virtual per leg","gates":{"htf_filter":"D1 EMA 20 + CloseOnFlip","session":"EU+US Weekdays","basket_sl_pct":20.0,"news_filter":true,"one_entry_per_bar":true},"monthly":[{"month":"2026-04","net_pnl_usd":0.0,"growth_pct":0.0,"trades":0,"win_rate_pct":0.0,"profit_factor":0.0,"closed_max_dd_usd":0.0,"closed_max_dd_pct":0.0,"end_balance_usd":1000.0},{"month":"2026-05","net_pnl_usd":47.45,"growth_pct":4.75,"trades":44,"win_rate_pct":81.8,"profit_factor":1.2,"closed_max_dd_usd":230.43,"closed_max_dd_pct":20.14,"end_balance_usd":1047.45},{"month":"2026-06","net_pnl_usd":422.35,"growth_pct":40.32,"trades":54,"win_rate_pct":98.1,"profit_factor":140.39,"closed_max_dd_usd":3.03,"closed_max_dd_pct":0.24,"end_balance_usd":1469.8},{"month":"2026-07","net_pnl_usd":-227.37,"growth_pct":-15.47,"trades":48,"win_rate_pct":45.8,"profit_factor":0.41,"closed_max_dd_usd":303.36,"closed_max_dd_pct":20.31,"end_balance_usd":1242.43},{"month":"2026-08","net_pnl_usd":176.77,"growth_pct":14.23,"trades":45,"win_rate_pct":73.3,"profit_factor":3.29,"closed_max_dd_usd":35.49,"closed_max_dd_pct":2.86,"end_balance_usd":1419.2},{"month":"2026-09","net_pnl_usd":-2.9,"growth_pct":-0.2,"trades":31,"win_rate_pct":80.6,"profit_factor":0.99,"closed_max_dd_usd":204.3,"closed_max_dd_pct":13.48,"end_balance_usd":1416.3},{"month":"2026-10","net_pnl_usd":-63.99,"growth_pct":-4.52,"trades":62,"win_rate_pct":66.1,"profit_factor":0.83,"closed_max_dd_usd":243.23,"closed_max_dd_pct":16.47,"end_balance_usd":1352.31},{"month":"2026-11","net_pnl_usd":367.62,"growth_pct":27.18,"trades":50,"win_rate_pct":94.0,"profit_factor":11.29,"closed_max_dd_usd":35.72,"closed_max_dd_pct":2.03,"end_balance_usd":1719.93}],"filename":"Zuuro_BTCUSD_1K_M5_7M_EUUS_D1EMA20_StochWPR_HiddenGem_TP8.set","set_content":"; NAVI Trade Panel v1.12 - BTCUSD $1,000 Standard Growth Hidden Gem (EU+US Session, D1 EMA 20, Flat 0.01 x 5)\n; 7-Month Real-Tick Verified ($1K): +$720 (+72.0% in 7m / ~+123%/yr), 22.3% Max DD, PF 1.82, RF 2.32, 6/7 Green\n; D1 EMA 20 (16408) + CloseOnFlip + Stoch+WPR Pullback (Invert=ON) + EU+US Hours (07-20 UTC) + Weekdays Only\nLot=0.01\ndLot=0.01\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.01;0.01;0.01;0.01;0.01\nMagic=11224002\nCommentPrefix=ZTP\nMaxSpreadPips=4500.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=8.0\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16408\nHTF_EMAPeriod=20\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=false\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=USD\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=0,1,2,3,4,5,6,21,22,23\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=50000\nOpt_PipStepSell=50000\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=20.0\nOpt_SLossPct=20.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=true\nOpt_UseWPR=true\nOpt_UseCCI=false\nOpt_UseADX=false\nOpt_UseMACD=false\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"id":"btcusd_m5_ny_d1ema20_3legs_tp30","candidate_id":"btcusd_m5_ny_d1ema20_3legs_tp30","name":"BTCUSD M5 NY D1-EMA20 Prop-Firm 3-Leg Gem ($30 TP)","asset":"BTCUSD","timeframe":"M5","status":"MT5_100PCT_CONFIRMED","status_label":"100% Real-Tick MT5","broker":"FP Trading LLC","ticks":17851349,"period":"M5 (2026.04.27 - 2026.11.26)","risk_tier":"Low Risk / Prop-Firm Ready","prop_firm_eligible":true,"zero_martingale":true,"hidden_gem":true,"small_1k":false,"tested_capital":10000.0,"min_capital":5000,"net_profit":1243.96,"roi_pct":12.44,"max_dd_pct":8.21,"max_dd_usd":900.22,"pf":1.35,"rf":1.38,"sharpe":1.35,"lr":0.61,"trades":196,"win_rate":80.61,"green_months":6,"total_months":8,"lot_profile":"3 flat 0.05 legs (ZERO martingale, $1,500 step)","tp_mode":"$30.00 virtual per leg","gates":{"htf_filter":"D1 EMA 20 + CloseOnFlip","session":"NY Weekdays","basket_sl_pct":6.0,"news_filter":true,"one_entry_per_bar":true},"monthly":[{"month":"2026-04","net_pnl_usd":29.88,"growth_pct":0.3,"trades":1,"win_rate_pct":100.0,"profit_factor":9.99,"closed_max_dd_usd":0.0,"closed_max_dd_pct":0.0,"end_balance_usd":10029.88},{"month":"2026-05","net_pnl_usd":49.85,"growth_pct":0.5,"trades":25,"win_rate_pct":84.0,"profit_factor":1.08,"closed_max_dd_usd":616.77,"closed_max_dd_pct":5.92,"end_balance_usd":10079.73},{"month":"2026-06","net_pnl_usd":824.25,"growth_pct":8.18,"trades":27,"win_rate_pct":100.0,"profit_factor":9.99,"closed_max_dd_usd":0.0,"closed_max_dd_pct":0.0,"end_balance_usd":10903.98},{"month":"2026-07","net_pnl_usd":-636.19,"growth_pct":-5.83,"trades":27,"win_rate_pct":55.6,"profit_factor":0.38,"closed_max_dd_usd":786.75,"closed_max_dd_pct":7.18,"end_balance_usd":10267.79},{"month":"2026-08","net_pnl_usd":362.09,"growth_pct":3.53,"trades":27,"win_rate_pct":77.8,"profit_factor":2.29,"closed_max_dd_usd":126.89,"closed_max_dd_pct":1.24,"end_balance_usd":10629.88},{"month":"2026-09","net_pnl_usd":142.16,"growth_pct":1.34,"trades":28,"win_rate_pct":89.3,"profit_factor":1.22,"closed_max_dd_usd":637.07,"closed_max_dd_pct":5.85,"end_balance_usd":10772.04},{"month":"2026-10","net_pnl_usd":-318.94,"growth_pct":-2.96,"trades":29,"win_rate_pct":65.5,"profit_factor":0.65,"closed_max_dd_usd":740.92,"closed_max_dd_pct":6.81,"end_balance_usd":10453.1},{"month":"2026-11","net_pnl_usd":790.86,"growth_pct":7.57,"trades":32,"win_rate_pct":90.6,"profit_factor":8.82,"closed_max_dd_usd":101.04,"closed_max_dd_pct":0.89,"end_balance_usd":11243.96}],"filename":"Zuuro_BTCUSD_M5_7M_NY_D1EMA20_WPRCCI_PropFirm_3Legs_TP30.set","set_content":"; NAVI Trade Panel v1.13 - BTCUSD $10K M5 NY PF-Boosted Prop-Firm Candidate (D1 EMA20, WPR+CCI, 3 Legs, $1,500 Step, 6% SL, $30 TP | PF 1.33, Sharpe 1.54, DD 7.78%, MC95 8.4%)\n; 7-Month Real-Tick Verified ($10K): +$1,660 (+16.6% in 7m / ~+28.5%/yr), 4.6% Max DD, PF 1.57, RF 3.36, 6/7 Green\n; H4 EMA 50 + CloseOnFlip + WPR+CCI Pullback (Invert=ON) + NY Hours (12-20 UTC) + Weekdays Only + OneEntryPerBar=ON\nLot=0.05\ndLot=0.05\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.05;0.05;0.05\nMagic=11223012\nCommentPrefix=ZTP\nMaxSpreadPips=4500.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=30.0\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16408\nHTF_EMAPeriod=20\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=false\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=USD\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=0,1,2,3,4,5,6,7,8,9,10,11,21,22,23\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=3\nOpt_PipStepBuy=150000\nOpt_PipStepSell=150000\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=6.0\nOpt_SLossPct=6.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=false\nOpt_UseWPR=true\nOpt_UseCCI=true\nOpt_UseADX=false\nOpt_UseMACD=false\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"id":"btcusd_m5_ny_propfirm_tp20","candidate_id":"CAND-BTCUSD-M5-005","name":"BTCUSD M5 NY H4-EMA50 Prop-Firm Gem ($20 TP)","asset":"BTCUSD","timeframe":"M5","status":"MT5_100PCT_CONFIRMED","status_label":"100% Real-Tick MT5","broker":"FP Trading LLC","ticks":17851349,"period":"M5 (2026.04.27 - 2026.11.26)","risk_tier":"Low Risk / Prop-Firm Ready","prop_firm_eligible":true,"zero_martingale":true,"hidden_gem":true,"small_1k":false,"tested_capital":10000.0,"min_capital":5000,"net_profit":873.31,"roi_pct":8.73,"max_dd_pct":8.94,"max_dd_usd":926.98,"pf":1.17,"rf":0.94,"sharpe":1.09,"lr":0.7,"trades":373,"win_rate":79.09,"green_months":4,"total_months":8,"lot_profile":"5 flat 0.05 legs (ZERO martingale)","tp_mode":"$20.00 virtual per leg","gates":{"htf_filter":"H4 EMA 50 + CloseOnFlip","session":"NY Weekdays","basket_sl_pct":10.0,"news_filter":true,"one_entry_per_bar":true},"monthly":[{"month":"2026-04","net_pnl_usd":-176.29,"growth_pct":-1.76,"trades":11,"win_rate_pct":54.5,"profit_factor":0.38,"closed_max_dd_usd":246.7,"closed_max_dd_pct":2.46,"end_balance_usd":9823.71},{"month":"2026-05","net_pnl_usd":76.28,"growth_pct":0.78,"trades":47,"win_rate_pct":78.7,"profit_factor":1.11,"closed_max_dd_usd":672.75,"closed_max_dd_pct":6.61,"end_balance_usd":9899.99},{"month":"2026-06","net_pnl_usd":-24.0,"growth_pct":-0.24,"trades":56,"win_rate_pct":78.6,"profit_factor":0.97,"closed_max_dd_usd":847.25,"closed_max_dd_pct":8.12,"end_balance_usd":9875.99},{"month":"2026-07","net_pnl_usd":-289.06,"growth_pct":-2.93,"trades":52,"win_rate_pct":63.5,"profit_factor":0.7,"closed_max_dd_usd":406.95,"closed_max_dd_pct":4.09,"end_balance_usd":9586.93},{"month":"2026-08","net_pnl_usd":428.76,"growth_pct":4.47,"trades":43,"win_rate_pct":83.7,"profit_factor":2.44,"closed_max_dd_usd":158.01,"closed_max_dd_pct":1.64,"end_balance_usd":10015.69},{"month":"2026-09","net_pnl_usd":473.71,"growth_pct":4.73,"trades":56,"win_rate_pct":85.7,"profit_factor":1.91,"closed_max_dd_usd":289.73,"closed_max_dd_pct":2.89,"end_balance_usd":10489.4},{"month":"2026-10","net_pnl_usd":448.81,"growth_pct":4.28,"trades":57,"win_rate_pct":86.0,"profit_factor":1.78,"closed_max_dd_usd":229.02,"closed_max_dd_pct":2.15,"end_balance_usd":10938.21},{"month":"2026-11","net_pnl_usd":-64.9,"growth_pct":-0.59,"trades":51,"win_rate_pct":82.4,"profit_factor":0.93,"closed_max_dd_usd":819.45,"closed_max_dd_pct":7.42,"end_balance_usd":10873.31}],"filename":"Zuuro_BTCUSD_M5_7M_NY_H4EMA50_PropFirm_HiddenGem_TP20.set","set_content":"; NAVI Trade Panel v1.12 - BTCUSD M5 Prop-Firm Hidden Gem (NY Session Only, Flat 0.05 x 5, ZERO Martingale)\n; 7-Month Real-Tick Verified ($10K): +$1,660 (+16.6% in 7m / ~+28.5%/yr), 4.6% Max DD, PF 1.57, RF 3.36, 6/7 Green\n; H4 EMA 50 + CloseOnFlip + WPR+CCI Pullback (Invert=ON) + NY Hours (12-20 UTC) + Weekdays Only + OneEntryPerBar=ON\nLot=0.05\ndLot=0.05\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.05;0.05;0.05;0.05;0.05\nMagic=11223002\nCommentPrefix=ZTP\nMaxSpreadPips=4500.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=20.0\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=false\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=USD\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=0,1,2,3,4,5,6,7,8,9,10,11,21,22,23\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=90000\nOpt_PipStepSell=90000\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=10.0\nOpt_SLossPct=10.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=false\nOpt_UseWPR=true\nOpt_UseCCI=true\nOpt_UseADX=false\nOpt_UseMACD=false\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"id":"us100_h1_ny_ccimacd_tp30","candidate_id":"CAND-US100-H1-007","name":"US100 H1 NY H4-EMA50 CCI+MACD Gem ($30 TP)","asset":"US100","timeframe":"H1","status":"MT5_100PCT_CONFIRMED","status_label":"100% Real-Tick MT5","broker":"FP Trading LLC","ticks":404291411,"period":"H1 (2025.11.25 - 2026.11.26)","risk_tier":"Medium Risk (Index Swing Growth)","prop_firm_eligible":false,"zero_martingale":true,"hidden_gem":true,"small_1k":false,"tested_capital":10000.0,"min_capital":5000,"net_profit":3837.1,"roi_pct":38.37,"max_dd_pct":23.43,"max_dd_usd":3103.33,"pf":1.29,"rf":1.24,"sharpe":3.46,"lr":0.68,"trades":625,"win_rate":89.76,"green_months":10,"total_months":13,"lot_profile":"5 flat $1/pt legs (ZERO martingale)","tp_mode":"$30.00 virtual per leg","gates":{"htf_filter":"H4 EMA 50 + CloseOnFlip","session":"NY Cash 13-20 UTC","basket_sl_pct":10.0,"news_filter":true,"one_entry_per_bar":true},"monthly":[{"month":"2025-11","net_pnl_usd":293.71,"growth_pct":2.94,"trades":9,"win_rate_pct":100.0,"profit_factor":9.99,"closed_max_dd_usd":0.0,"closed_max_dd_pct":0.0,"end_balance_usd":10293.71},{"month":"2025-12","net_pnl_usd":80.14,"growth_pct":0.78,"trades":67,"win_rate_pct":88.1,"profit_factor":1.05,"closed_max_dd_usd":1157.45,"closed_max_dd_pct":10.38,"end_balance_usd":10373.85},{"month":"2026-01","net_pnl_usd":1028.95,"growth_pct":9.92,"trades":43,"win_rate_pct":90.7,"profit_factor":7.47,"closed_max_dd_usd":89.45,"closed_max_dd_pct":0.85,"end_balance_usd":11402.8},{"month":"2026-02","net_pnl_usd":-1372.7,"growth_pct":-12.04,"trades":48,"win_rate_pct":77.1,"profit_factor":0.43,"closed_max_dd_usd":1750.3,"closed_max_dd_pct":15.31,"end_balance_usd":10030.1},{"month":"2026-03","net_pnl_usd":-803.3,"growth_pct":-8.01,"trades":51,"win_rate_pct":80.4,"profit_factor":0.6,"closed_max_dd_usd":1028.3,"closed_max_dd_pct":10.03,"end_balance_usd":9226.8},{"month":"2026-04","net_pnl_usd":1183.14,"growth_pct":12.82,"trades":39,"win_rate_pct":100.0,"profit_factor":9.99,"closed_max_dd_usd":0.0,"closed_max_dd_pct":0.0,"end_balance_usd":10409.94},{"month":"2026-05","net_pnl_usd":1338.73,"growth_pct":12.86,"trades":42,"win_rate_pct":100.0,"profit_factor":9.99,"closed_max_dd_usd":0.0,"closed_max_dd_pct":0.0,"end_balance_usd":11748.67},{"month":"2026-06","net_pnl_usd":1423.13,"growth_pct":12.11,"trades":53,"win_rate_pct":98.1,"profit_factor":19.05,"closed_max_dd_usd":78.85,"closed_max_dd_pct":0.6,"end_balance_usd":13171.8},{"month":"2026-07","net_pnl_usd":-2357.81,"growth_pct":-17.9,"trades":65,"win_rate_pct":76.9,"profit_factor":0.38,"closed_max_dd_usd":2590.56,"closed_max_dd_pct":19.44,"end_balance_usd":10813.99},{"month":"2026-08","net_pnl_usd":208.72,"growth_pct":1.93,"trades":43,"win_rate_pct":90.7,"profit_factor":1.25,"closed_max_dd_usd":833.95,"closed_max_dd_pct":7.3,"end_balance_usd":11022.71},{"month":"2026-09","net_pnl_usd":233.36,"growth_pct":2.12,"trades":50,"win_rate_pct":92.0,"profit_factor":1.17,"closed_max_dd_usd":1206.76,"closed_max_dd_pct":9.97,"end_balance_usd":11256.07},{"month":"2026-10","net_pnl_usd":1076.98,"growth_pct":9.57,"trades":63,"win_rate_pct":90.5,"profit_factor":2.71,"closed_max_dd_usd":483.26,"closed_max_dd_pct":4.07,"end_balance_usd":12333.05},{"month":"2026-11","net_pnl_usd":1504.05,"growth_pct":12.2,"trades":52,"win_rate_pct":98.1,"profit_factor":67.55,"closed_max_dd_usd":22.6,"closed_max_dd_pct":0.17,"end_balance_usd":13837.1}],"filename":"Zuuro_US100_H1_9M_NY_H4EMA50_CCIMACD_PropFirm_9of9Green_TP30.set","set_content":"; NAVI Trade Panel v1.12 - US100 H1 Prop-Firm Hidden Gem (9/9 Green Months, 2.5% DD, PF 3.47, RF 3.26)\n; H4 EMA 50 + CloseOnFlip + CCI+MACD Pullback (Invert=ON) + NY Cash Session (13-20 UTC) + US Holiday + News + OneEntryPerBar=ON\n; Calibrated for $1/pt (1.00 lot if broker ContractSize=1, or 0.10 lot if ContractSize=10) -> TP=$30 (30 pts), Step=400 pips (40 pts)\nLot=1.00\ndLot=1.00\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=1.00;1.00;1.00;1.00;1.00\nMagic=11231005\nCommentPrefix=ZTP\nMaxSpreadPips=250.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=30.0\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=true\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=USD\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=0,1,2,3,4,5,6,7,8,9,10,11,12,21,22,23\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=4000\nOpt_PipStepSell=4000\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=10.0\nOpt_SLossPct=10.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=false\nOpt_UseWPR=false\nOpt_UseCCI=true\nOpt_UseADX=false\nOpt_UseMACD=true\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"id":"xauusd_m5_hft_tp5","candidate_id":"CAND-XAUUSD-M5-003","name":"Gold M5 HFT Scalper ($5 TP)","asset":"XAUUSD","timeframe":"M5","status":"MT5_100PCT_CONFIRMED","status_label":"100% Real-Tick MT5","broker":"FP Trading LLC","ticks":151789915,"period":"M5 (2025.11.24 - 2026.11.25)","risk_tier":"Medium-High Risk (HFT Growth)","prop_firm_eligible":false,"zero_martingale":false,"hidden_gem":false,"small_1k":false,"tested_capital":10000.0,"min_capital":10000,"net_profit":9600.78,"roi_pct":96.01,"max_dd_pct":35.1,"max_dd_usd":5118.63,"pf":1.27,"rf":1.88,"sharpe":1.94,"lr":0.91,"trades":8703,"win_rate":94.3,"green_months":11,"total_months":13,"lot_profile":"5-leg mild ladder (0.01 to 0.04)","tp_mode":"$5.00 virtual per leg","gates":{"htf_filter":"H4 EMA 50 + CloseOnFlip","basket_sl_pct":12.0,"news_filter":true,"us_holiday_ny_only":true,"one_entry_per_bar":true},"monthly":[{"month":"2025-11","net_pnl_usd":581.23,"growth_pct":5.81,"trades":132,"win_rate_pct":97.7,"profit_factor":7.24,"closed_max_dd_usd":95.8,"closed_max_dd_pct":0.94,"end_balance_usd":10581.23},{"month":"2025-12","net_pnl_usd":1555.06,"growth_pct":14.7,"trades":581,"win_rate_pct":95.5,"profit_factor":2.22,"closed_max_dd_usd":1062.55,"closed_max_dd_pct":8.38,"end_balance_usd":12136.29},{"month":"2026-01","net_pnl_usd":825.55,"growth_pct":6.8,"trades":717,"win_rate_pct":97.5,"profit_factor":1.3,"closed_max_dd_usd":2045.35,"closed_max_dd_pct":13.85,"end_balance_usd":12961.84},{"month":"2026-02","net_pnl_usd":-609.42,"growth_pct":-4.7,"trades":973,"win_rate_pct":93.7,"profit_factor":0.92,"closed_max_dd_usd":3505.27,"closed_max_dd_pct":25.84,"end_balance_usd":12352.42},{"month":"2026-03","net_pnl_usd":1400.69,"growth_pct":11.34,"trades":990,"win_rate_pct":94.1,"profit_factor":1.41,"closed_max_dd_usd":1622.36,"closed_max_dd_pct":12.73,"end_balance_usd":13753.11},{"month":"2026-04","net_pnl_usd":1740.82,"growth_pct":12.66,"trades":693,"win_rate_pct":95.5,"profit_factor":1.97,"closed_max_dd_usd":988.78,"closed_max_dd_pct":6.54,"end_balance_usd":15493.93},{"month":"2026-05","net_pnl_usd":1089.5,"growth_pct":7.03,"trades":769,"win_rate_pct":94.1,"profit_factor":1.46,"closed_max_dd_usd":1105.61,"closed_max_dd_pct":6.26,"end_balance_usd":16583.43},{"month":"2026-06","net_pnl_usd":1880.87,"growth_pct":11.34,"trades":772,"win_rate_pct":94.6,"profit_factor":2.06,"closed_max_dd_usd":540.38,"closed_max_dd_pct":3.03,"end_balance_usd":18464.3},{"month":"2026-07","net_pnl_usd":-2318.82,"growth_pct":-12.56,"trades":667,"win_rate_pct":88.8,"profit_factor":0.59,"closed_max_dd_usd":2447.59,"closed_max_dd_pct":13.2,"end_balance_usd":16145.48},{"month":"2026-08","net_pnl_usd":1685.09,"growth_pct":10.44,"trades":653,"win_rate_pct":95.7,"profit_factor":2.12,"closed_max_dd_usd":1123.61,"closed_max_dd_pct":6.01,"end_balance_usd":17830.57},{"month":"2026-09","net_pnl_usd":277.89,"growth_pct":1.56,"trades":674,"win_rate_pct":93.6,"profit_factor":1.12,"closed_max_dd_usd":1810.24,"closed_max_dd_pct":10.0,"end_balance_usd":18108.46},{"month":"2026-10","net_pnl_usd":349.38,"growth_pct":1.93,"trades":555,"win_rate_pct":92.4,"profit_factor":1.18,"closed_max_dd_usd":1696.84,"closed_max_dd_pct":8.98,"end_balance_usd":18457.84},{"month":"2026-11","net_pnl_usd":1142.94,"growth_pct":6.19,"trades":527,"win_rate_pct":95.4,"profit_factor":1.86,"closed_max_dd_usd":621.64,"closed_max_dd_pct":3.3,"end_balance_usd":19600.78}],"filename":"Zuuro_Gold_M5_12M_HFT_TP5_10of12Green.set","set_content":"; NAVI Trade Panel v1.12 - Gold M5 HFT Quick-TP $5 (10/12 Green, 2745t, 11.3% DD, 92.6% WR, +$2409)\nLot=0.01\ndLot=0.01\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.01;0.01;0.02;0.03;0.04\nMagic=11203002\nCommentPrefix=ZTP\nMaxSpreadPips=3.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=5.0\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=true\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=AUTO\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=4,14,17,20\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=35\nOpt_PipStepSell=35\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=12.0\nOpt_SLossPct=12.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=false\nOpt_UseWPR=true\nOpt_UseCCI=true\nOpt_UseADX=false\nOpt_UseMACD=false\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"id":"xauusd_m30_swing_tp25","candidate_id":"CAND-XAUUSD-M30-004","name":"Gold M30 Swing/Scalp Flagship ($25 TP)","asset":"XAUUSD","timeframe":"M30","status":"MT5_100PCT_CONFIRMED","status_label":"100% Real-Tick MT5","broker":"FP Trading LLC","ticks":151789915,"period":"M30 (2025.11.24 - 2026.11.25)","risk_tier":"Medium Risk (Swing Growth)","prop_firm_eligible":false,"zero_martingale":false,"hidden_gem":false,"small_1k":false,"tested_capital":10000.0,"min_capital":10000,"net_profit":5099.61,"roi_pct":51.0,"max_dd_pct":29.54,"max_dd_usd":4041.53,"pf":1.21,"rf":1.26,"sharpe":1.45,"lr":0.81,"trades":1486,"win_rate":79.74,"green_months":11,"total_months":13,"lot_profile":"5-leg mild ladder (0.01 to 0.04)","tp_mode":"$25.00 virtual per leg","gates":{"htf_filter":"H4 EMA 50 + CloseOnFlip","basket_sl_pct":12.0,"news_filter":true,"us_holiday_ny_only":true,"one_entry_per_bar":true},"monthly":[{"month":"2025-11","net_pnl_usd":267.59,"growth_pct":2.68,"trades":16,"win_rate_pct":81.2,"profit_factor":8.37,"closed_max_dd_usd":36.56,"closed_max_dd_pct":0.36,"end_balance_usd":10267.59},{"month":"2025-12","net_pnl_usd":1069.34,"growth_pct":10.41,"trades":101,"win_rate_pct":82.2,"profit_factor":2.07,"closed_max_dd_usd":642.67,"closed_max_dd_pct":5.55,"end_balance_usd":11336.93},{"month":"2026-01","net_pnl_usd":1011.68,"growth_pct":8.92,"trades":119,"win_rate_pct":92.4,"profit_factor":1.57,"closed_max_dd_usd":1564.24,"closed_max_dd_pct":11.24,"end_balance_usd":12348.61},{"month":"2026-02","net_pnl_usd":-1275.52,"growth_pct":-10.33,"trades":158,"win_rate_pct":80.4,"profit_factor":0.72,"closed_max_dd_usd":2780.21,"closed_max_dd_pct":21.83,"end_balance_usd":11073.09},{"month":"2026-03","net_pnl_usd":721.57,"growth_pct":6.52,"trades":174,"win_rate_pct":81.6,"profit_factor":1.25,"closed_max_dd_usd":1454.02,"closed_max_dd_pct":12.85,"end_balance_usd":11794.66},{"month":"2026-04","net_pnl_usd":1229.16,"growth_pct":10.42,"trades":129,"win_rate_pct":86.8,"profit_factor":1.79,"closed_max_dd_usd":960.94,"closed_max_dd_pct":8.1,"end_balance_usd":13023.82},{"month":"2026-05","net_pnl_usd":321.21,"growth_pct":2.47,"trades":129,"win_rate_pct":76.7,"profit_factor":1.16,"closed_max_dd_usd":960.91,"closed_max_dd_pct":6.72,"end_balance_usd":13345.03},{"month":"2026-06","net_pnl_usd":712.84,"growth_pct":5.34,"trades":109,"win_rate_pct":80.7,"profit_factor":1.51,"closed_max_dd_usd":974.26,"closed_max_dd_pct":6.94,"end_balance_usd":14057.87},{"month":"2026-07","net_pnl_usd":-1033.53,"growth_pct":-7.35,"trades":126,"win_rate_pct":52.4,"profit_factor":0.61,"closed_max_dd_usd":1233.0,"closed_max_dd_pct":8.67,"end_balance_usd":13024.34},{"month":"2026-08","net_pnl_usd":745.66,"growth_pct":5.73,"trades":118,"win_rate_pct":87.3,"profit_factor":1.43,"closed_max_dd_usd":1269.38,"closed_max_dd_pct":8.48,"end_balance_usd":13770.0},{"month":"2026-09","net_pnl_usd":186.18,"growth_pct":1.35,"trades":118,"win_rate_pct":80.5,"profit_factor":1.1,"closed_max_dd_usd":1531.3,"closed_max_dd_pct":11.0,"end_balance_usd":13956.18},{"month":"2026-10","net_pnl_usd":827.16,"growth_pct":5.93,"trades":116,"win_rate_pct":75.9,"profit_factor":1.69,"closed_max_dd_usd":949.33,"closed_max_dd_pct":6.4,"end_balance_usd":14783.34},{"month":"2026-11","net_pnl_usd":316.27,"growth_pct":2.14,"trades":73,"win_rate_pct":80.8,"profit_factor":1.29,"closed_max_dd_usd":633.08,"closed_max_dd_pct":4.22,"end_balance_usd":15099.61}],"filename":"Zuuro_Gold_M30_12M_H4EMA50_11of12Green_TP25.set","set_content":"; NAVI Trade Panel v1.12 - Gold M30 12-Month Real-Tick Winner #1 (11/12 Green Months, 7.0% Max DD, PF 1.79, +$3,418)\n; H4 EMA 50 Macro Trend Filter (CloseOnFlip=ON) + WPR+CCI Pullback (Invert=ON) + OneEntryPerBar=ON + TP=$25 + 5 Legs (0.01..0.04)\nLot=0.01\ndLot=0.01\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.01;0.01;0.02;0.03;0.04\nMagic=11201002\nCommentPrefix=ZTP\nMaxSpreadPips=3.0\nMaxSpreadATRMult=0.0\n; Section 2: Currency Value TP ($25.00 virtual)\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=25.0\nValueSL_Money=0.0\n; Section 3: H4 EMA 50 Macro Trend Filter + US Holiday (NY only) + Red-Folder News\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=true\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=AUTO\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\n; Section 4: Broker TP/SL/Trailing OFF\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\n; Section 5: Blocked Hours + Weekend + InvertSignals (Buy dips in H4 uptrends, Sell bounces in H4 downtrends)\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=4,14,17,20\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\n; Section 6: SHIELD ON, Daily cutoff OFF\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\n; Section 8: Signal Zones\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\n; Section 9: Auto-Grid (OneEntryPerBar=true, 5 legs, 40-pip step, WPR+CCI)\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=40\nOpt_PipStepSell=40\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=12.0\nOpt_SLossPct=12.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=false\nOpt_UseWPR=true\nOpt_UseCCI=true\nOpt_UseADX=false\nOpt_UseMACD=false\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"candidate_id":"CAND-XAUUSD-M30-011-PF","name":"Gold M30 NY Strict Prop-Firm (0.03 Lot, $15 TP)","asset":"XAUUSD","timeframe":"M30","rel_path":"Config/NAVI_v1.12/01_XAUUSD_Gold/02_PropFirm_LowRisk_PythonVerified/Zuuro_Gold_M30_12M_NY_StochWPR_StrictPropFirm_003Lot_TP15.set","risk_tier":"Low Risk / Strict Prop-Firm","prop_firm_eligible":true,"zero_martingale":true,"hidden_gem":true,"small_1k":false,"tested_capital":10000,"min_capital":5000,"net_profit":7215.0,"roi_pct":72.15,"max_dd_pct":7.13,"max_dd_usd":1410.0,"pf":1.78,"rf":5.12,"sharpe":6.6,"lr":0.94,"trades":1129,"win_rate":93.45,"green_months":11,"total_months":13,"period":"M30 \u00b7 0.60x scaled from 153M real ticks","lot_profile":"Flat 0.03 x 5 (ZERO martingale)","tp_mode":"$15 virtual","gates":{"htf_filter":"H4 EMA 50 + Flip","session":"NY 12-20 UTC","basket_sl_pct":8.0},"id":"cand-xauusd-m30-011-pf","status":"SCALED_VARIANT","status_label":"Scaled From MT5","broker":"FP Trading LLC","ticks":153004240,"monthly":[],"filename":"Zuuro_Gold_M30_12M_NY_StochWPR_StrictPropFirm_003Lot_TP15.set","set_content":"; NAVI Trade Panel v1.13 - Gold M30 NY Strict Prop-Firm (0.60x Scaled: Flat 0.03 x 5, $15 TP, 8% Basket SL -> ~+72%/yr, ~7.1% DD)\n; 12-Month Real-Tick NAVI Discovery ($10K, Flat 0.05 x 5, ZERO Martingale): +$3,548 (+35.5%), 3.0% Max DD (MC95 2.8%), PF 5.46, RF 9.94, Sharpe 5.30, Calmar 11.77, WFE 1.33, 12/12 Green!\n; H4 EMA 50 + CloseOnFlip + Stoch+WPR Pullback (Invert=ON) + NY Session (12-20 UTC) + US Holiday + News + OneEntryPerBar=ON\nLot=0.03\ndLot=0.03\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.03;0.03;0.03;0.03;0.03\nMagic=11209011\nCommentPrefix=ZTP\nMaxSpreadPips=3.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=15.0\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=true\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=AUTO\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=0,1,2,3,4,5,6,7,8,9,10,11,21,22,23\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=40\nOpt_PipStepSell=40\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=8.0\nOpt_SLossPct=8.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=true\nOpt_UseWPR=true\nOpt_UseCCI=false\nOpt_UseADX=false\nOpt_UseMACD=false\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"candidate_id":"CAND-US100-H1-007-PF","name":"US100 H1 NY Strict Prop-Firm (0.35 Lot, $10.50 TP)","asset":"US100","timeframe":"H1","rel_path":"Config/NAVI_v1.12/03_US100_NAS100/02_PropFirm_LowRisk_PythonVerified/Zuuro_US100_H1_9M_NY_H4EMA50_CCIMACD_StrictPropFirm_035Lot_TP10_5.set","risk_tier":"Low Risk / Strict Prop-Firm","prop_firm_eligible":true,"zero_martingale":true,"hidden_gem":true,"small_1k":false,"tested_capital":10000,"min_capital":5000,"net_profit":1343.0,"roi_pct":13.43,"max_dd_pct":8.2,"max_dd_usd":1086.0,"pf":1.29,"rf":1.24,"sharpe":3.46,"lr":0.68,"trades":625,"win_rate":89.8,"green_months":10,"total_months":13,"period":"H1 \u00b7 0.35x scaled from 404M real ticks","lot_profile":"Flat $0.35/pt x 5 (ZERO martingale)","tp_mode":"$10.50 virtual","gates":{"htf_filter":"H4 EMA 50 + Flip","session":"NY Cash 13-20 UTC","basket_sl_pct":8.0},"id":"cand-us100-h1-007-pf","status":"SCALED_VARIANT","status_label":"Scaled From MT5","broker":"FP Trading LLC","ticks":404291411,"monthly":[],"filename":"Zuuro_US100_H1_9M_NY_H4EMA50_CCIMACD_StrictPropFirm_035Lot_TP10_5.set","set_content":"; NAVI Trade Panel v1.13 - US100 H1 NY Strict Prop-Firm (0.35x Scaled: Flat 0.35 x 5, $10.50 TP, 8% Basket SL -> ~+13.4%/yr, ~8.2% DD)\n; H4 EMA 50 + CloseOnFlip + CCI+MACD Pullback (Invert=ON) + NY Cash Session (13-20 UTC) + US Holiday + News + OneEntryPerBar=ON\n; Calibrated for $1/pt (1.00 lot if broker ContractSize=1, or 0.10 lot if ContractSize=10) -> TP=$30 (30 pts), Step=400 pips (40 pts)\nLot=0.35\ndLot=0.35\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.35;0.35;0.35;0.35;0.35\nMagic=11209031\nCommentPrefix=ZTP\nMaxSpreadPips=250.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=10.5\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=true\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=USD\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=0,1,2,3,4,5,6,7,8,9,10,11,12,21,22,23\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=4000\nOpt_PipStepSell=4000\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=8.0\nOpt_SLossPct=8.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=false\nOpt_UseWPR=false\nOpt_UseCCI=true\nOpt_UseADX=false\nOpt_UseMACD=true\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"},{"candidate_id":"CAND-US100-H1-008-SAFE","name":"US100 $1K H1 NY Safe Tuned (0.15 Lot, $4.50 TP)","asset":"US100","timeframe":"H1","rel_path":"Config/NAVI_v1.12/03_US100_NAS100/03_MediumHighRisk_1K_PythonVerified/Zuuro_US100_1K_H1_9M_NY_H4EMA50_CCIMACD_Safe015Lot_TP4_5.set","risk_tier":"Medium-High Risk ($1,000 Standard)","prop_firm_eligible":false,"zero_martingale":true,"hidden_gem":true,"small_1k":true,"tested_capital":1000,"min_capital":1000,"net_profit":304.3,"roi_pct":30.43,"max_dd_pct":28.63,"max_dd_usd":286.3,"pf":1.14,"rf":1.06,"sharpe":1.76,"lr":0.65,"trades":625,"win_rate":88.0,"green_months":8,"total_months":13,"period":"H1 \u00b7 0.50x scaled from 404M real ticks","lot_profile":"Flat $0.15/pt x 5 (ZERO martingale)","tp_mode":"$4.50 virtual","gates":{"htf_filter":"H4 EMA 50 + Flip","session":"NY Cash 13-20 UTC","basket_sl_pct":25.0},"id":"cand-us100-h1-008-safe","status":"SCALED_VARIANT","status_label":"Scaled From MT5","broker":"FP Trading LLC","ticks":404291411,"monthly":[],"filename":"Zuuro_US100_1K_H1_9M_NY_H4EMA50_CCIMACD_Safe015Lot_TP4_5.set","set_content":"; NAVI Trade Panel v1.13 - US100 $1K H1 NY Safe (0.50x Scaled: Flat 0.15 x 5, $4.50 TP, 25% Basket SL -> ~+30.4%/yr, ~28.6% DD)\n; H4 EMA 50 + CloseOnFlip + CCI+MACD Pullback (Invert=ON) + NY Cash Session (13-20 UTC) + US Holiday + News + OneEntryPerBar=ON\n; Calibrated for $0.30/pt (0.30 lot if broker ContractSize=1, or 0.03 lot if ContractSize=10) -> TP=$9 (30 pts), Step=400 pips (40 pts)\nLot=0.15\ndLot=0.15\nRiskPercent=0.01\ndRisk=0.01\nUseRiskMode=false\nGridSerial=0.15;0.15;0.15;0.15;0.15\nMagic=11209032\nCommentPrefix=ZTP\nMaxSpreadPips=250.0\nMaxSpreadATRMult=0.0\nUseValueTPSL=true\nValueTPSL_PerPosition=true\nValueTPSL_Virtual=true\nValueTPSL_IncludeCosts=true\nValueTP_Money=4.5\nValueSL_Money=0.0\nUseHTFTrendFilter=true\nHTF_Timeframe=16388\nHTF_EMAPeriod=50\nHTF_CloseOnFlip=true\nUseUSHolidayFilter=true\nUSHoliday_OnlyNYSession=true\nUSHoliday_IncludeBlackFriday=true\nUSHoliday_IncludeYearEnd=false\nUseNewsFilter=true\nNewsPauseBeforeMins=30\nNewsPauseAfterMins=30\nNewsCurrenciesCSV=USD\nNewsAlwaysIncludeUSD=true\nNewsIncludeMedium=false\nStopLoss_B=0\nTakeProfit_B=0\nTrailStart_B=0\nTrailDist_B=0\nNoLoss_B=0\nStopLoss_S=0\nTakeProfit_S=0\nTrailStart_S=0\nTrailDist_S=0\nNoLoss_S=0\nTrailStep=1\nPipMultiplier=0\nUseSessionFilter=false\nUseDayTimeParting=true\nBlockedHoursCSV=0,1,2,3,4,5,6,7,8,9,10,11,12,21,22,23\nAllowWeekends=false\nUseWeekendProtection=true\nAllowBuys=true\nAllowSells=true\nInvertSignals=true\nUseDailyEquityGuard=false\nUseEmergencyDrop=false\nUseProfitWatermark=false\nUseSLLockout=false\nUseShield=true\nSigBuyZone=+99;+50\nSigSellZone=-99;-50\nUseOptInputsInTester=true\nOpt_AutoBuy=true\nOpt_AutoSell=true\nOpt_SerialBuy=false\nOpt_SerialSell=false\nOpt_CandleFilter=true\nOpt_OneEntryPerBar=true\nOpt_SignalSL=false\nOpt_MaxGridLegs=5\nOpt_PipStepBuy=4000\nOpt_PipStepSell=4000\nOpt_LastVTP_B=0\nOpt_LastVTP_S=0\nOpt_OverlapPct=0.0\nOpt_BLossPct=25.0\nOpt_SLossPct=25.0\nOpt_SessionStartHour=0\nOpt_SessionEndHour=24\nOpt_UseRSI=false\nOpt_UseStoch=false\nOpt_UseWPR=false\nOpt_UseCCI=true\nOpt_UseADX=false\nOpt_UseMACD=true\nOpt_UseAO=false\nOpt_UseMom=false\nOpt_UseDeM=false\nOpt_UseEMA=false\nOpt_UseZoneNumbers=false\n"}]};
+const S = {
+  capital: 10000, maxDD: 15, asset: "ALL", goal: "ALL", hideOverGate: false,
+  selectedId: HUB.presets[0] ? HUB.presets[0].id : null,
+  compareId: null, chartMode: "equity", activeMonthIdx: null
+};
+
+const usd = v => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", {maximumFractionDigits: 0});
+const usd2 = v => (v < 0 ? "-$" : "+$") + Math.abs(v).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const sf = p => S.capital / p.tested_capital;
+
+function dlSet(p) {
+  const b = new Blob([p.set_content], {type: "text/plain;charset=utf-8"});
+  const u = URL.createObjectURL(b), a = document.createElement("a");
+  a.href = u; a.download = p.filename; document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(u);
+}
+
+function filtered() {
+  return HUB.presets.filter(p => {
+    if (S.asset !== "ALL" && p.asset !== S.asset) return false;
+    if (S.goal === "MT5" && p.status !== "MT5_100PCT_CONFIRMED") return false;
+    if (S.goal === "PROP" && !p.prop_firm_eligible) return false;
+    if (S.goal === "1K" && !p.small_1k) return false;
+    if (S.goal === "GEM" && !p.hidden_gem) return false;
+    return true;
+  });
+}
+
+function passesGate(p) {
+  return p.max_dd_pct <= S.maxDD && S.capital >= p.min_capital;
+}
+
+function renderCardHtml(p, pass) {
+  const net = p.net_profit * sf(p);
+  const fitPct = Math.max(8, Math.min(100, Math.round((1 - p.max_dd_pct / Math.max(S.maxDD * 1.4, 10)) * 100)));
+  const isCmp = S.compareId === p.id;
+  return `
+    <article class="card ${p.id === S.selectedId ? 'selected' : ''} ${pass ? '' : 'over-gate'}" data-id="${p.id}">
+      <div class="c-top">
+        <span class="tag ${p.status === 'MT5_100PCT_CONFIRMED' ? 'mt5' : 'py'}">${p.status_label}</span>
+        <span class="tag ${pass ? 'ok' : 'warn'}">${pass ? 'Fits Gate' : (S.capital < p.min_capital ? 'Min ' + usd(p.min_capital) : p.max_dd_pct.toFixed(1) + '% DD')}</span>
+      </div>
+      <div>
+        <h3 class="c-title">${p.name}</h3>
+        <div class="c-sub">${p.asset} ${p.timeframe} · ${p.green_months}/${p.total_months} Green · ${p.zero_martingale ? 'Zero Martingale' : 'Mild Grid'}</div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Scaled P&amp;L</div><div class="v pos">+${usd(net)}</div></div>
+        <div class="kpi"><div class="k">Max DD</div><div class="v">${p.max_dd_pct.toFixed(1)}%</div></div>
+        <div class="kpi"><div class="k">PF / Sharpe</div><div class="v">${p.pf.toFixed(2)} / ${p.sharpe.toFixed(1)}</div></div>
+      </div>
+      <div class="fit-bar ${pass ? '' : 'warn'}"><i style="width:${fitPct}%"></i></div>
+      <div class="c-foot">
+        <button class="cmp-btn ${isCmp ? 'on' : ''}" data-cmp="${p.id}" type="button">${isCmp ? 'Comparing' : '+ Compare'}</button>
+        <button class="btn sm primary" data-dl="${p.id}" type="button">Download .set</button>
+      </div>
+    </article>`;
+}
+
+function renderCards() {
+  const list = filtered();
+  const passing = list.filter(passesGate);
+  const failing = list.filter(p => !passesGate(p));
+  const presetWord = list.length === 1 ? "preset" : "presets";
+  const passWord = passing.length === 1 ? "passes" : "pass";
+  document.getElementById("matchCount").innerHTML = `<strong>${list.length}</strong> ${presetWord} · <span class="pos">${passing.length} ${passWord} your ${S.maxDD}% DD gate</span>`;
+
+  const visible = S.hideOverGate ? passing : passing.concat(failing);
+  const grid = document.getElementById("cardGrid");
+  if (!visible.length) {
+    grid.innerHTML = `<div class="card">No presets pass your ${S.maxDD}% DD gate for this filter. Raise the DD slider or turn off <strong>Hide over-gate</strong> to inspect higher-DD options you can scale down.</div>`;
+    return;
+  }
+  if (!visible.some(x => x.id === S.selectedId)) {
+    S.selectedId = (passing[0] || visible[0]).id;
+  } else if (passing.length > 0 && !passing.some(x => x.id === S.selectedId) && S.autoPickPassing) {
+    S.selectedId = passing[0].id;
+  }
+  S.autoPickPassing = false;
+
+  let htmlOut = passing.map(p => renderCardHtml(p, true)).join("");
+  if (!S.hideOverGate && failing.length > 0) {
+    const divLabel = passing.length > 0
+      ? `Over your ${S.maxDD}% DD gate (reduce lot size to fit)`
+      : `All ${failing.length} ${failing.length === 1 ? 'preset is' : 'presets are'} over your ${S.maxDD}% DD gate (raise slider or reduce lot size)`;
+    htmlOut += `<div class="gate-div">${divLabel}</div>` + failing.map(p => renderCardHtml(p, false)).join("");
+  }
+  grid.innerHTML = htmlOut;
+
+  grid.querySelectorAll(".card").forEach(el => {
+    el.addEventListener("click", e => {
+      if (e.target.closest("[data-cmp]") || e.target.closest("[data-dl]")) return;
+      S.selectedId = el.dataset.id;
+      S.activeMonthIdx = null;
+      renderCards(); renderInspector();
+    });
+  });
+  grid.querySelectorAll("[data-cmp]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const id = btn.dataset.cmp;
+      if (id === S.selectedId) return;
+      S.compareId = (S.compareId === id) ? null : id;
+      renderCards(); renderInspector();
+    });
+  });
+  grid.querySelectorAll("[data-dl]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const p = HUB.presets.find(x => x.id === btn.dataset.dl);
+      if (p) dlSet(p);
+    });
+  });
+}
+
+function drawChart(p, cmp) {
+  const m = p.monthly || [];
+  if (!m.length) return '<p class="c-sub">Run MT5 100% real-tick test to generate the interactive monthly chart.</p>';
+  const W = 820, H = 210, P = 34;
+
+  if (S.chartMode === "bars") {
+    const vals = m.map(x => x.net_pnl_usd * sf(p));
+    const maxAbs = Math.max(...vals.map(Math.abs), 1);
+    const midY = H / 2;
+    const bw = Math.max(14, (W - P * 2) / m.length - 8);
+    const bars = m.map((x, i) => {
+      const v = vals[i];
+      const h = (Math.abs(v) / maxAbs) * (H / 2 - 28);
+      const xPos = P + i * ((W - P * 2) / m.length) + 4;
+      const yPos = v >= 0 ? midY - h : midY;
+      const fill = v >= 0 ? "var(--accent)" : "var(--bad)";
+      return `<rect x="${xPos.toFixed(1)}" y="${yPos.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,2).toFixed(1)}" rx="4" fill="${fill}"><title>${x.month}: ${usd2(v)}</title></rect>
+              <text x="${(xPos + bw/2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--ink3)">${x.month.slice(5)}</text>`;
+    }).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="210"><line x1="${P}" y1="${midY}" x2="${W-P}" y2="${midY}" stroke="var(--line)"/>${bars}</svg>`;
+  }
+
+  function series(pr) {
+    let b = S.capital;
+    const arr = [{l: "Start", v: b}];
+    (pr.monthly || []).forEach(x => { b += x.net_pnl_usd * sf(pr); arr.push({l: x.month.slice(2), v: b}); });
+    return arr;
+  }
+  const s1 = series(p);
+  const s2 = (cmp && cmp.monthly && cmp.monthly.length) ? series(cmp) : null;
+  const allV = s1.map(x => x.v).concat(s2 ? s2.map(x => x.v) : []);
+  const minV = Math.min(...allV) * 0.985, maxV = Math.max(...allV) * 1.015, span = Math.max(maxV - minV, 1);
+
+  function toPts(arr) {
+    return arr.map((pt, i) => ({
+      x: P + (i / Math.max(arr.length - 1, 1)) * (W - P * 2),
+      y: H - P - ((pt.v - minV) / span) * (H - P * 2),
+      ...pt
+    }));
+  }
+  const c1 = toPts(s1);
+  const poly1 = c1.map(c => c.x.toFixed(1)+","+c.y.toFixed(1)).join(" ");
+  const area1 = `${c1[0].x.toFixed(1)},${H-P} ${poly1} ${c1[c1.length-1].x.toFixed(1)},${H-P}`;
+  let extra = "";
+  if (s2) {
+    const c2 = toPts(s2);
+    const poly2 = c2.map(c => c.x.toFixed(1)+","+c.y.toFixed(1)).join(" ");
+    extra = `<polyline points="${poly2}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  }
+  const dots = c1.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="var(--accent)"><title>${c.l}: ${usd(c.v)}</title></circle>`).join("");
+  const lbls = c1.filter((_, i) => i === 0 || i === c1.length - 1 || i % 2 === 0)
+    .map(c => `<text x="${c.x.toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--ink3)">${c.l}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="210">
+    <polygon points="${area1}" fill="var(--accent)" opacity="0.11"/>
+    <polyline points="${poly1}" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linejoin="round"/>
+    ${extra}${dots}${lbls}
+  </svg>`;
+}
+
+function renderInspector() {
+  const p = HUB.presets.find(x => x.id === S.selectedId) || HUB.presets[0];
+  if (!p) return;
+  const cmp = S.compareId ? HUB.presets.find(x => x.id === S.compareId) : null;
+  const k = sf(p), net = p.net_profit * k, endB = S.capital + net, ddUsd = S.capital * (p.max_dd_pct / 100);
+  const mList = p.monthly || [];
+  if (S.activeMonthIdx === null && mList.length) S.activeMonthIdx = mList.length - 1;
+  const am = (S.activeMonthIdx !== null && mList[S.activeMonthIdx]) ? mList[S.activeMonthIdx] : null;
+
+  const pills = mList.map((m, i) => {
+    const v = m.net_pnl_usd * k;
+    return `<button type="button" class="mpill ${v >= 0 ? 'pos-b' : 'neg-b'} ${i === S.activeMonthIdx ? 'on' : ''}" data-mi="${i}">${m.month.slice(2)} ${v >= 0 ? '+' : ''}${usd(v)}</button>`;
+  }).join("");
+
+  const mDetail = am ? `
+    <div class="m-detail">
+      <strong>${am.month}</strong>
+      <span class="${am.net_pnl_usd >= 0 ? 'pos' : 'neg'} mono">${usd2(am.net_pnl_usd * k)} (${am.growth_pct >= 0 ? '+' : ''}${am.growth_pct.toFixed(1)}%)</span>
+      ${am.trades !== null ? `<span class="mono">${am.trades} trades · ${am.win_rate_pct.toFixed(1)}% win</span>` : ''}
+      ${am.profit_factor !== null ? `<span class="mono">PF ${am.profit_factor.toFixed(2)}</span>` : ''}
+      ${am.closed_max_dd_pct !== null ? `<span class="mono">Closed DD ${am.closed_max_dd_pct.toFixed(2)}%</span>` : ''}
+    </div>` : '';
+
+  const cmpBanner = cmp ? `<span class="tag py">Comparing vs ${cmp.name} (dashed ink line)</span>` : '';
+
+  document.getElementById("inspector").innerHTML = `
+    <div class="ins-head">
+      <div>
+        <h2 style="margin:0;font-size:1.3rem">${p.name}</h2>
+        <div class="c-sub">${p.candidate_id} · ${p.broker} · ${p.period} · ${p.ticks.toLocaleString()} ticks</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${cmp ? '<button class="btn sm" id="clrCmp" type="button">Clear Compare</button>' : ''}
+        <button class="btn primary" id="insDl" type="button">Download ${p.filename}</button>
+      </div>
+    </div>
+
+    <div class="ins-kpis">
+      <div class="kpi"><div class="k">End Balance</div><div class="v pos">${usd(endB)}</div></div>
+      <div class="kpi"><div class="k">Net Profit</div><div class="v pos">+${usd(net)} (+${p.roi_pct.toFixed(1)}%)</div></div>
+      <div class="kpi"><div class="k">Max Equity DD</div><div class="v">${p.max_dd_pct.toFixed(2)}% (${usd(ddUsd)})</div></div>
+      <div class="kpi"><div class="k">PF / RF</div><div class="v">${p.pf.toFixed(2)} / ${p.rf.toFixed(2)}</div></div>
+      <div class="kpi"><div class="k">Sharpe / LR</div><div class="v">${p.sharpe.toFixed(2)} / ${p.lr.toFixed(2)}</div></div>
+      <div class="kpi"><div class="k">Lot Scale</div><div class="v">${k.toFixed(2)}x (${p.lot_profile})</div></div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-top">
+        <div class="seg">
+          <button class="pill ${S.chartMode === 'equity' ? 'on' : ''}" data-cm="equity" type="button">Equity Curve</button>
+          <button class="pill ${S.chartMode === 'bars' ? 'on' : ''}" data-cm="bars" type="button">Monthly Bars</button>
+        </div>
+        ${cmpBanner}
+      </div>
+      ${drawChart(p, cmp)}
+      ${mList.length ? '<div class="month-strip">' + pills + '</div>' + mDetail : ''}
+    </div>
+
+    <div class="steps3">
+      <div class="stepbox"><b>Step 1 · Download</b>Click Download above to save <code>${p.filename}</code>.</div>
+      <div class="stepbox"><b>Step 2 · Attach Panel</b>Open <strong>${p.asset} (${p.timeframe})</strong> in MT5 and drag <strong>NAVI Trade Panel v1.13</strong> onto the chart.</div>
+      <div class="stepbox"><b>Step 3 · Load &amp; Scale</b>Click <strong>Inputs -> Load</strong>, scale lots by <strong>${k.toFixed(2)}x</strong> for ${usd(S.capital)}, and turn Algo Trading green.</div>
+    </div>`;
+
+  document.getElementById("insDl").addEventListener("click", () => dlSet(p));
+  const cc = document.getElementById("clrCmp");
+  if (cc) cc.addEventListener("click", () => { S.compareId = null; renderCards(); renderInspector(); });
+  document.querySelectorAll("[data-cm]").forEach(b => b.addEventListener("click", () => { S.chartMode = b.dataset.cm; renderInspector(); }));
+  document.querySelectorAll("[data-mi]").forEach(b => b.addEventListener("click", () => { S.activeMonthIdx = Number(b.dataset.mi); renderInspector(); }));
+}
+
+document.getElementById("capSlide").addEventListener("input", e => {
+  S.capital = Number(e.target.value);
+  S.autoPickPassing = true;
+  document.getElementById("capOut").textContent = usd(S.capital);
+  renderCards(); renderInspector();
+});
+document.getElementById("ddSlide").addEventListener("input", e => {
+  S.maxDD = Number(e.target.value);
+  S.autoPickPassing = true;
+  document.getElementById("ddOut").textContent = S.maxDD + "%";
+  renderCards(); renderInspector();
+});
+document.getElementById("hideOverBtn").addEventListener("click", e => {
+  S.hideOverGate = !S.hideOverGate;
+  S.autoPickPassing = true;
+  e.currentTarget.setAttribute("aria-pressed", S.hideOverGate ? "true" : "false");
+  renderCards(); renderInspector();
+});
+document.querySelectorAll("#assetPills .pill").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#assetPills .pill").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); S.asset = b.dataset.a; S.autoPickPassing = true; renderCards(); renderInspector();
+}));
+document.querySelectorAll("#goalPills .pill").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#goalPills .pill").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); S.goal = b.dataset.g; S.autoPickPassing = true; renderCards(); renderInspector();
+}));
+
+S.autoPickPassing = true;
+renderCards(); renderInspector();
+</script>
+</body>
+</html>
