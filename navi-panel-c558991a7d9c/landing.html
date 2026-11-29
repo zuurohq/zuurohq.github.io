@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAVI Trade Panel v1.13 | Verified Rules for MetaTrader 5 | Zuuro HQ</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai">
+<meta name="color-scheme" content="light dark">
+<script data-theme-boot>try{var t=localStorage.getItem("navi_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0E10'/%3E%3Cpath d='M9 21l5-6 4 3 5-7' fill='none' stroke='%2334D399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FAFAF8; --surface:#FFFFFF; --sunken:#F3F2EE; --ink:#0E0E10; --ink2:#55555C; --ink3:#6B6B73; --line:#E8E6E1;
+  --accent:#0B7A5C; --on-accent:#FFFFFF; --accent-soft:#E6F4EE;
+  --warn:#9A5B00; --warn-soft:#FBF1DC; --bad:#B42318; --bad-soft:#FCE8E6;
+  --sel-bg:#0E0E10; --sel-ink:#FAFAF8; --primary-hover:#26262B;
+  --band-ink-bg:#0E0E10; --band-ink-fg:#FAFAF8; --band-ink-muted:#A1A1A8; --band-ink-border:transparent;
+  --band-cta-bg:#FAFAF8; --band-cta-fg:#0E0E10;
+  --edge-ok:#BFE3D4; --edge-warn:#EBD6A6;
+  --radius:16px; --shadow:0 1px 2px rgba(14,14,16,.04),0 8px 24px rgba(14,14,16,.06);
+  --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0C0D; --surface:#131517; --sunken:#0F1113; --ink:#F2F2F0; --ink2:#A1A1A8; --ink3:#85868E; --line:#25272B;
+    --accent:#34D399; --on-accent:#04201A; --accent-soft:#0F2A22;
+    --warn:#F5B84B; --warn-soft:#2A2110; --bad:#F97066; --bad-soft:#2E1513;
+    --sel-bg:#F2F2F0; --sel-ink:#0B0C0D; --primary-hover:#FFFFFF;
+    --band-ink-bg:#131517; --band-ink-fg:#F2F2F0; --band-ink-muted:#A1A1A8; --band-ink-border:#25272B;
+    --band-cta-bg:#F2F2F0; --band-cta-fg:#0B0C0D;
+    --edge-ok:#1F5040; --edge-warn:#5B4A22;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0C0D; --surface:#131517; --sunken:#0F1113; --ink:#F2F2F0; --ink2:#A1A1A8; --ink3:#85868E; --line:#25272B;
+  --accent:#34D399; --on-accent:#04201A; --accent-soft:#0F2A22;
+  --warn:#F5B84B; --warn-soft:#2A2110; --bad:#F97066; --bad-soft:#2E1513;
+  --sel-bg:#F2F2F0; --sel-ink:#0B0C0D; --primary-hover:#FFFFFF;
+  --band-ink-bg:#131517; --band-ink-fg:#F2F2F0; --band-ink-muted:#A1A1A8; --band-ink-border:#25272B;
+  --band-cta-bg:#F2F2F0; --band-cta-fg:#0B0C0D;
+  --edge-ok:#1F5040; --edge-warn:#5B4A22;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pos{color:var(--accent);font-weight:700}
+
+/* Sticky Top Navigation */
+nav.top{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.btag{font-weight:500;font-size:.75rem;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{font-size:.86rem;color:var(--ink2);text-decoration:none;padding:6px 13px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.links a:hover{background:var(--sunken);color:var(--ink)}
+.links a.on{background:var(--sel-bg);color:var(--sel-ink);font-weight:600}
+.themectl{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}
+.themectl button{font:inherit;font-size:.78rem;padding:6px 12px;min-height:36px;border:0;border-right:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.themectl button:last-child{border-right:0}
+.themectl button[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-ink);font-weight:600}
+
+/* Editorial Bands */
+.band-canvas{background:var(--bg);padding:68px 0}
+.band-wash{background:var(--accent-soft);padding:64px 0;border-top:1px solid var(--edge-ok);border-bottom:1px solid var(--edge-ok)}
+.band-surface{background:var(--surface);padding:68px 0;border-bottom:1px solid var(--line)}
+.band-ink{background:var(--band-ink-bg);color:var(--band-ink-fg);padding:64px 0;border-top:1px solid var(--band-ink-border)}
+
+/* Hero */
+.eyebrow-ed{font-size:.92rem;font-weight:600;color:var(--accent);letter-spacing:0;display:block;margin-bottom:12px}
+h1{font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.04em;line-height:1.06;margin:0 0 18px;font-weight:700;max-width:820px}
+.lede{color:var(--ink2);font-size:1.12rem;margin:0;max-width:660px;line-height:1.6}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:all .14s}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--sel-bg);color:var(--sel-ink);border-color:var(--sel-bg)}
+.btn.primary:hover{background:var(--primary-hover)}
+.micro-strip{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font-size:.84rem;color:var(--ink3);font-weight:500}
+.micro-strip span{display:inline-flex;align-items:center;gap:6px}
+.micro-strip i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+
+/* Proof Grid */
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:36px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.pbadge{align-self:flex-start;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:8px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--edge-ok)}
+.pcard h3{margin:0;font-size:1.04rem;letter-spacing:-.015em}
+.pcard .big{font-size:1.7rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.pcard .meta{font-size:.84rem;color:var(--ink2)}
+.pcard .ticks{font-size:.76rem;color:var(--ink3);margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+
+/* 3-Step Flow */
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-.03em;line-height:1.15;margin:0 0 12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.step{border-top:2px solid var(--ink);padding-top:16px}
+.step .num{font-size:.85rem;font-weight:700;color:var(--accent);margin-bottom:8px;display:block}
+.step h3{margin:0 0 6px;font-size:1.1rem}
+.step p{margin:0;color:var(--ink2);font-size:.94rem}
+
+/* Hairline 3x2 Shields Matrix */
+.shields{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:32px}
+.shield{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shield .stag{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);display:block;margin-bottom:6px}
+.shield h3{margin:0 0 6px;font-size:1.02rem}
+.shield p{margin:0;color:var(--ink2);font-size:.9rem}
+
+/* Bottom Ink Band */
+.ink-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.ink-box p{color:var(--band-ink-muted);margin:8px 0 0;max-width:560px;font-size:1rem}
+.btn-inv{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;background:var(--band-cta-bg);color:var(--band-cta-fg);border:0}
+
+/* Footer */
+footer{padding:32px 0 48px;background:var(--bg);border-top:1px solid var(--line);text-align:center;font-size:.82rem;color:var(--ink3);line-height:1.7}
+@media (max-width:640px){
+  .band-canvas,.band-wash,.band-surface,.band-ink{padding:44px 0}
+  .btn,.btn-inv{width:100%}
+  .links{margin-left:0}
+}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="landing.html"><span class="dot" aria-hidden="true"></span>NAVI Trade Panel <span class="btag">v1.13</span></a>
+    <div class="links">
+      <a href="landing.html" class="on">Overview</a>
+      <a href="preset-hub.html">Preset Hub</a>
+      <a href="index.html">Visual Guide</a>
+    </div>
+    <div class="themectl" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-theme-set="system" aria-pressed="true">Match</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="band-canvas">
+    <div class="wrap">
+      <span class="eyebrow-ed">Built for MT5 traders · EA v1.13</span>
+      <h1>Trade MT5 with verified rules, not guesswork.</h1>
+      <p class="lede">Pick from 10 real-tick USD presets across Gold, Bitcoin, and US100. Your capital stays in your own MT5 account, protected by six local guards and zero DLLs.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="preset-hub.html">Find your preset &rarr;</a>
+        <a class="btn" href="index.html">Read the Visual Guide</a>
+      </div>
+      <div class="micro-strip">
+        <span><i></i>100% Real-Tick MT5 Proof</span>
+        <span><i></i>3-Min Setup</span>
+        <span><i></i>Zero Martingale Options</span>
+        <span><i></i>Native MQL5 Execution</span>
+      </div>
+
+      <div class="proof-grid" aria-label="100% Real-Tick Proof Highlights">
+        <article class="pcard">
+          <span class="pbadge">XAUUSD · #1 Flagship</span>
+          <h3>Gold M30 NY Ultra Flagship</h3>
+          <div class="big pos mono">+120.3%</div>
+          <div class="meta mono">+$12,026 · 11.88% DD · 6.60 Sharpe · PF 1.78</div>
+          <div class="ticks mono">153.0M real ticks · 11/13 green months</div>
+        </article>
+        <article class="pcard">
+          <span class="pbadge">XAUUSD · $1K Starter</span>
+          <h3>Gold $1K Zero-Martingale</h3>
+          <div class="big pos mono">+336.8%</div>
+          <div class="meta mono">+$3,368 on $1K · 4.64 Sharpe · 0.96 LR</div>
+          <div class="ticks mono">151.8M real ticks · Flat 0.01 x 5 legs</div>
+        </article>
+        <article class="pcard">
+          <span class="pbadge">US100 · Indices</span>
+          <h3>US100 H1 NY CCI+MACD</h3>
+          <div class="big pos mono">+38.4%</div>
+          <div class="meta mono">+$3,837 · 3.46 Sharpe · 10/13 Green</div>
+          <div class="ticks mono">404.3M real ticks · +$2,814 unseen fwd</div>
+        </article>
+        <article class="pcard">
+          <span class="pbadge">BTCUSD · Prop Firm</span>
+          <h3>BTCUSD M5 NY 3-Leg Gem</h3>
+          <div class="big pos mono">+12.4%</div>
+          <div class="meta mono">+$1,244 (7m) · 8.21% DD · PF 1.35</div>
+          <div class="ticks mono">17.9M real ticks · 6/8 green · 4,057% margin</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-wash">
+    <div class="wrap">
+      <span class="eyebrow-ed">In plain English</span>
+      <h2>From Preset Hub to live MT5 in 3 steps</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num mono">01</span>
+          <h3>Match your account &amp; DD gate</h3>
+          <p>Slide your capital and max drawdown limit in the Preset Hub. Compare verified equity curves side by side before choosing.</p>
+        </div>
+        <div class="step">
+          <span class="num mono">02</span>
+          <h3>Load the .set file in MT5</h3>
+          <p>Attach NAVI Trade Panel v1.13 to your chart, open Inputs, and click Load. Every signal, session, and risk gate fills in automatically.</p>
+        </div>
+        <div class="step">
+          <span class="num mono">03</span>
+          <h3>Turn Algo Trading green</h3>
+          <p>Let the built-in macro trend, news, holiday, and margin shields run locally while you keep full kill-switch control.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-surface">
+    <div class="wrap">
+      <span class="eyebrow-ed">Built-in capital protection</span>
+      <h2>Six local guards watching every tick</h2>
+      <div class="shields">
+        <div class="shield">
+          <span class="stag">Macro Filter</span>
+          <h3>H4 / D1 EMA + CloseOnFlip</h3>
+          <p>Only takes pullbacks aligned with the higher-timeframe trend and closes counter-trend baskets when direction flips.</p>
+        </div>
+        <div class="shield">
+          <span class="stag">Calendar Guard</span>
+          <h3>Native MT5 Red-Folder News</h3>
+          <p>Reads MT5's built-in economic calendar directly to pause new entries 30 minutes before and after high-impact USD news.</p>
+        </div>
+        <div class="shield">
+          <span class="stag">Session Guard</span>
+          <h3>US Holiday NY-Only Filter</h3>
+          <p>Pauses thin US holiday New York sessions while keeping normal London and Asia liquidity windows open.</p>
+        </div>
+        <div class="shield">
+          <span class="stag">Auto-Exit</span>
+          <h3>Virtual Dollar Take Profit</h3>
+          <p>Closes winning legs cleanly at your exact dollar target (including commission and swap) without exposing targets to the broker.</p>
+        </div>
+        <div class="shield">
+          <span class="stag">Risk Cap</span>
+          <h3>Margin Shield &amp; Basket SL</h3>
+          <p>Enforces hard per-side basket loss caps and margin-level thresholds across every isolated Magic Number instance.</p>
+        </div>
+        <div class="shield">
+          <span class="stag">Execution v1.13</span>
+          <h3>OneEntryPerBar + MACD Hist</h3>
+          <p>Stops sharp intra-candle wicks from stacking duplicate legs and scores momentum using the fast v1.13 MACD Histogram.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-ink">
+    <div class="wrap">
+      <div class="ink-box">
+        <div>
+          <span class="eyebrow-ed" style="margin-bottom:8px">Ready to verify for yourself?</span>
+          <h2 style="margin:0">Compare all 10 confirmed presets in the Hub.</h2>
+          <p>Inspect every month-by-month return, drawdown, and profit factor before downloading a single .set file.</p>
+        </div>
+        <a class="btn-inv" href="preset-hub.html">Open Preset Hub &rarr;</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Paper and demo accounts. Educational only. Not investment advice. Historical real-tick backtests do not guarantee future live trading results.<br>
+    <strong>NAVI Trade Panel - a product of Zuuro HQ. (EA v1.13)</strong> · All Rights Reserved | ZuuroHQ
+  </div>
+</footer>
+
+<script data-theme-ctl>
+(function(){
+  var K="navi_theme", r=document.documentElement;
+  function cur(){var t=r.getAttribute("data-theme");return t==="light"||t==="dark"?t:"system"}
+  function mark(){var c=cur();document.querySelectorAll("[data-theme-set]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-theme-set")===c?"true":"false")})}
+  document.querySelectorAll("[data-theme-set]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var v=b.getAttribute("data-theme-set");
+      if(v==="light"||v==="dark") r.setAttribute("data-theme",v); else r.removeAttribute("data-theme");
+      try{ if(v==="system") localStorage.removeItem(K); else localStorage.setItem(K,v); }catch(e){}
+      mark();
+    });
+  });
+  mark();
+})();
+</script>
+</body>
+</html>
