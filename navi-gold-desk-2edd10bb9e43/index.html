@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAVI Gold Desk | Native Mac App · Beta | Zuuro HQ</title>
+<meta name="description" content="Trade Gold with your limits in sight. Practise straight away in Paper Mode, check the news guard, and set your daily loss limit before you connect MetaTrader 5.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai">
+<meta name="color-scheme" content="light dark">
+<script data-theme-boot>try{var t=localStorage.getItem("navi_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0E10'/%3E%3Cpath d='M9 21l5-6 4 3 5-7' fill='none' stroke='%2334D399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FAFAF8;
+  --surface:#FFFFFF;
+  --sunken:#F3F2EE;
+  --ink:#0E0E10;
+  --ink2:#55555C;
+  --ink3:#6B6B73;
+  --line:#E8E6E1;
+  --zero:#B8B7B0;
+  --accent:#0B7A5C;
+  --on-accent:#FFFFFF;
+  --accent-soft:#E6F4EE;
+  --edge-ok:#BFE3D4;
+  --warn:#9A5B00;
+  --warn-soft:#FBF1DC;
+  --edge-warn:#EBD6A6;
+  --bad:#B42318;
+  --bad-soft:#FCE8E6;
+  --edge-bad:#F2C4BF;
+  --sel-bg:#0E0E10;
+  --sel-ink:#FAFAF8;
+  --primary-hover:#26262B;
+  --band-ink-bg:#0E0E10;
+  --band-ink-fg:#FAFAF8;
+  --band-ink-muted:#A1A1A8;
+  --band-ink-border:transparent;
+  --band-cta-bg:#FAFAF8;
+  --band-cta-fg:#0E0E10;
+  --band-cta-hover:#FFFFFF;
+  --nav-bg:rgba(250,250,248,.88);
+  --radius-card:16px;
+  --radius-well:12px;
+  --radius-badge:8px;
+  --radius-pill:999px;
+  --shadow:0 1px 2px rgba(14,14,16,.04),0 8px 24px rgba(14,14,16,.06);
+  --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0C0D;
+    --surface:#131517;
+    --sunken:#0F1113;
+    --ink:#F2F2F0;
+    --ink2:#A1A1A8;
+    --ink3:#85868E;
+    --line:#25272B;
+    --zero:#6A6B73;
+    --accent:#34D399;
+    --on-accent:#04201A;
+    --accent-soft:#0F2A22;
+    --edge-ok:#1F5040;
+    --warn:#F5B84B;
+    --warn-soft:#2A2110;
+    --edge-warn:#5B4A22;
+    --bad:#F97066;
+    --bad-soft:#2E1513;
+    --edge-bad:#5C2B27;
+    --sel-bg:#F2F2F0;
+    --sel-ink:#0B0C0D;
+    --primary-hover:#FFFFFF;
+    --band-ink-bg:#131517;
+    --band-ink-fg:#F2F2F0;
+    --band-ink-muted:#A1A1A8;
+    --band-ink-border:#25272B;
+    --band-cta-bg:#F2F2F0;
+    --band-cta-fg:#0B0C0D;
+    --band-cta-hover:#FFFFFF;
+    --nav-bg:rgba(11,12,13,.88);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0C0D;
+  --surface:#131517;
+  --sunken:#0F1113;
+  --ink:#F2F2F0;
+  --ink2:#A1A1A8;
+  --ink3:#85868E;
+  --line:#25272B;
+  --zero:#6A6B73;
+  --accent:#34D399;
+  --on-accent:#04201A;
+  --accent-soft:#0F2A22;
+  --edge-ok:#1F5040;
+  --warn:#F5B84B;
+  --warn-soft:#2A2110;
+  --edge-warn:#5B4A22;
+  --bad:#F97066;
+  --bad-soft:#2E1513;
+  --edge-bad:#5C2B27;
+  --sel-bg:#F2F2F0;
+  --sel-ink:#0B0C0D;
+  --primary-hover:#FFFFFF;
+  --band-ink-bg:#131517;
+  --band-ink-fg:#F2F2F0;
+  --band-ink-muted:#A1A1A8;
+  --band-ink-border:#25272B;
+  --band-cta-bg:#F2F2F0;
+  --band-cta-fg:#0B0C0D;
+  --band-cta-hover:#FFFFFF;
+  --nav-bg:rgba(11,12,13,.88);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.58;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band-ink :focus-visible{outline-color:var(--band-ink-fg)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.skip{
+  position:absolute;left:-9999px;top:10px;z-index:100;
+  padding:10px 16px;border-radius:var(--radius-pill);
+  background:var(--sel-bg);color:var(--sel-ink);text-decoration:none;font-weight:600;font-size:14px;
+}
+.skip:focus{left:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* Sticky Top Navigation */
+.topbar{
+  position:sticky;top:0;z-index:40;min-height:64px;
+  background:var(--nav-bg);
+  backdrop-filter:saturate(160%) blur(12px);
+  -webkit-backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:64px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-0.015em;
+  min-height:44px;
+}
+.brand svg{width:28px;height:28px;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 12px;
+  font-size:14px;font-weight:500;color:var(--ink2);text-decoration:none;
+  border-radius:var(--radius-pill);transition:color .15s,background .15s;
+}
+.nav-links a:hover{color:var(--ink);background:var(--sunken)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-width:44px;min-height:44px;padding:0 12px;
+  background:transparent;border:1px solid var(--line);border-radius:var(--radius-pill);
+  color:var(--ink);font-size:13px;font-weight:500;transition:background .15s;
+}
+.icon-btn:hover{background:var(--sunken)}
+.menu-btn{display:none}
+.mobile-nav{
+  display:none;border-top:1px solid var(--line);background:var(--bg);
+  padding:12px 24px 20px;
+}
+.mobile-nav.open{display:flex;flex-direction:column;gap:4px}
+.mobile-nav a{
+  display:flex;align-items:center;min-height:44px;padding:0 8px;
+  text-decoration:none;font-size:15px;font-weight:500;color:var(--ink);
+  border-bottom:1px solid var(--line);
+}
+.mobile-nav a:last-child{border-bottom:none}
+
+/* Full-Bleed Band Rhythm */
+.band-canvas{background:var(--bg);padding:76px 0}
+.band-surface{background:var(--surface);padding:76px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band-wash{background:var(--accent-soft);padding:72px 0;border-top:1px solid var(--edge-ok);border-bottom:1px solid var(--edge-ok)}
+.band-ink{
+  background:var(--band-ink-bg);color:var(--band-ink-fg);padding:72px 0;
+  border-top:1px solid var(--band-ink-border);border-bottom:1px solid var(--band-ink-border);
+}
+
+/* Typography */
+.eyebrow{
+  margin:0 0 12px;font-size:14px;line-height:20px;font-weight:600;
+  color:var(--accent);letter-spacing:0;
+}
+h1{
+  margin:0 0 20px;font-size:clamp(2.35rem,4.6vw,3.85rem);
+  line-height:1.08;font-weight:700;letter-spacing:-0.04em;color:var(--ink);
+}
+h2{
+  margin:0 0 16px;font-size:clamp(1.75rem,3.2vw,2.5rem);
+  line-height:1.15;font-weight:650;letter-spacing:-0.025em;color:var(--ink);
+}
+h3{
+  margin:0 0 8px;font-size:20px;line-height:1.3;font-weight:620;
+  letter-spacing:-0.015em;color:var(--ink);
+}
+.lede{margin:0;font-size:clamp(1.02rem,1.6vw,1.18rem);line-height:1.55;color:var(--ink2);max-width:540px}
+.body-sm{margin:0;font-size:16px;line-height:1.56;color:var(--ink2)}
+.caption{margin:10px 0 0;font-size:12px;line-height:16px;color:var(--ink3)}
+
+/* Buttons */
+.btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:54px;padding:0 28px;border-radius:var(--radius-pill);
+  font-size:16px;font-weight:600;text-decoration:none;border:1.5px solid transparent;
+  transition:transform .12s,background .15s,border-color .15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--sel-bg);color:var(--sel-ink)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-outline:hover{background:var(--sunken);border-color:var(--zero)}
+.btn-ink-inv{background:var(--band-cta-bg);color:var(--band-cta-fg)}
+.btn-ink-inv:hover{background:var(--band-cta-hover)}
+.disclosure{
+  margin:14px 0 0;font-size:14px;line-height:21px;color:var(--ink2);max-width:460px;
+}
+.band-ink .disclosure{color:var(--band-ink-muted);max-width:560px}
+
+/* Band 1: Hero */
+.hero-band{padding:64px 0 76px}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  gap:48px;align-items:center;
+}
+.mac-window{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-card);box-shadow:var(--shadow);overflow:hidden;
+}
+.mac-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:var(--sunken);
+  font-size:12px;
+}
+.mac-dots{display:flex;gap:6px}
+.mac-dots span{width:9px;height:9px;border-radius:50%;background:var(--zero);opacity:.7}
+.mac-title{font-weight:600;color:var(--ink)}
+.mac-mode{font-weight:500;color:var(--ink2)}
+.mac-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px 8px;
+}
+.mac-sym{display:flex;align-items:baseline;gap:8px}
+.mac-sym strong{font-size:20px;font-weight:650;letter-spacing:-0.02em}
+.mac-sym span{font-size:12px;color:var(--ink3)}
+.pill-warn{
+  display:inline-flex;align-items:center;padding:4px 10px;
+  border-radius:var(--radius-badge);font-size:12px;font-weight:600;
+  background:var(--warn-soft);color:var(--warn);border:1px solid var(--edge-warn);
+}
+.mac-chart{padding:8px 20px 14px}
+.mac-chart svg{display:block;width:100%;height:auto}
+.mac-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);padding:14px 20px;gap:12px;
+}
+.mac-stat-lbl{font-size:12px;color:var(--ink3);margin-bottom:3px}
+.mac-stat-val{font-size:14px;font-weight:600;color:var(--ink)}
+.mac-stat-val.warn{color:var(--warn)}
+
+/* Band 2: Setup */
+.steps-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:36px;
+}
+.step-col{border-top:2px solid var(--ink);padding-top:20px}
+.step-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.step-num{font-size:13px;font-weight:600;color:var(--ink2)}
+
+/* Band 3: Inside the desk */
+.split-grid{
+  display:grid;grid-template-columns:minmax(0,510px) minmax(0,1fr);
+  gap:64px;align-items:start;
+}
+.pause-card{
+  margin-top:28px;background:var(--bg);border:1px solid var(--line);
+  border-radius:var(--radius-card);padding:20px;
+}
+.pause-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:14px;border-bottom:1px solid var(--line);
+  font-size:13px;font-weight:500;color:var(--ink2);
+}
+.pause-body{display:flex;align-items:center;gap:16px;padding-top:18px}
+.pause-icon{
+  width:48px;height:48px;border-radius:var(--radius-well);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--warn-soft);color:var(--warn);border:1px solid var(--edge-warn);
+}
+.guard-list{display:flex;flex-direction:column}
+.guard-row{padding:22px 0;border-bottom:1px solid var(--line)}
+.guard-row:first-child{padding-top:4px}
+.guard-row:last-child{border-bottom:none}
+
+/* Band 4: Risk profiles */
+.profiles-grid{
+  display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);
+  gap:64px;align-items:start;
+}
+.profile-row{
+  display:grid;grid-template-columns:44px 160px 1fr;align-items:center;gap:16px;
+  padding:22px 0;border-bottom:1px solid var(--line);
+}
+.profile-row:first-child{border-top:1px solid var(--line)}
+.bars{display:inline-flex;align-items:flex-end;gap:4px;height:18px}
+.bars span{width:4px;height:16px;border-radius:2px;background:var(--line)}
+.bars span.on{background:var(--ink)}
+.profile-name{font-size:18px;font-weight:620;color:var(--ink)}
+
+/* Band 5: Founding Beta Pricing */
+.pricing-head{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:24px;margin-bottom:32px;
+}
+.billing-switch{
+  display:inline-flex;align-items:center;padding:4px;gap:4px;
+  background:var(--sunken);border:1px solid var(--line);border-radius:var(--radius-pill);
+}
+.billing-switch button{
+  min-height:44px;padding:0 18px;border:none;border-radius:var(--radius-pill);
+  background:transparent;color:var(--ink2);font-size:14px;font-weight:600;
+  transition:background .15s,color .15s;
+}
+.billing-switch button[aria-pressed="true"]{
+  background:var(--sel-bg);color:var(--sel-ink);
+}
+.pricing-cards{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:36px;
+}
+.p-card{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-card);
+  padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+}
+.p-card.featured{
+  background:var(--surface);border:1.5px solid var(--ink);box-shadow:var(--shadow);
+}
+.p-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.p-badge{
+  display:inline-flex;align-items:center;padding:4px 10px;
+  border-radius:var(--radius-pill);font-size:12px;font-weight:600;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--edge-ok);
+}
+.p-price{margin:12px 0 4px;font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-0.03em}
+.p-sub{margin:0;font-size:14px;color:var(--ink2);min-height:22px}
+.p-note{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.p-meta{margin:12px 0 0;font-size:13px;line-height:19px;color:var(--ink3)}
+.p-link{
+  display:inline-flex;align-items:center;min-height:44px;
+  font-size:14px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;
+}
+.matrix-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+.matrix{
+  width:100%;border-collapse:collapse;font-size:15px;text-align:left;
+}
+.matrix th,.matrix td{
+  padding:15px 12px;border-bottom:1px solid var(--line);vertical-align:top;
+}
+.matrix th{font-size:13px;font-weight:600;color:var(--ink3);white-space:nowrap}
+.matrix td:first-child{font-weight:600;color:var(--ink);width:24%}
+.matrix td:nth-child(2){color:var(--ink2);width:32%}
+.matrix td:nth-child(3){color:var(--ink);width:44%}
+
+/* Band 6: FAQ */
+.faq-grid{
+  display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);
+  gap:64px;align-items:start;
+}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-btn{
+  width:100%;min-height:64px;padding:18px 0;background:transparent;border:none;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  text-align:left;font-size:18px;line-height:26px;font-weight:550;color:var(--ink);
+}
+.faq-btn svg{flex-shrink:0;color:var(--ink2);transition:transform .15s}
+.faq-panel{padding:0 0 20px;font-size:16px;line-height:1.56;color:var(--ink2);max-width:640px}
+.faq-panel[hidden]{display:none}
+.faq-panel a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* Band 7: Bottom Conversion Banner */
+.cta-row{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;
+}
+.band-ink h2{color:var(--band-ink-fg);font-size:clamp(1.85rem,3.4vw,2.65rem);margin-bottom:10px}
+
+/* Band 8: Footer */
+.site-footer{background:var(--bg);padding:48px 0 64px;text-align:center}
+.site-footer p{margin:0 0 8px;font-size:12px;line-height:18px;color:var(--ink3)}
+.site-footer p:last-child{margin-bottom:0;color:var(--ink2);font-weight:500}
+
+/* Trial Review Preview Modal */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:80;background:rgba(14,14,16,.58);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop[hidden]{display:none}
+.modal{
+  width:100%;max-width:540px;max-height:90vh;overflow-y:auto;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-card);box-shadow:var(--shadow);padding:28px;
+}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.modal-close{
+  min-width:44px;min-height:44px;border:1px solid var(--line);
+  background:transparent;border-radius:var(--radius-pill);
+  display:inline-flex;align-items:center;justify-content:center;color:var(--ink);
+}
+.modal-close:hover{background:var(--sunken)}
+.summary-list{border-top:1px solid var(--line);margin:16px 0}
+.summary-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;
+}
+.summary-row span:first-child{color:var(--ink2)}
+.summary-row strong{font-weight:600;text-align:right}
+.preview-callout{
+  margin:16px 0;padding:14px 16px;border-radius:var(--radius-well);
+  background:var(--warn-soft);border:1px solid var(--edge-warn);
+  font-size:14px;line-height:20px;color:var(--warn);
+}
+.modal-actions{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:20px;
+}
+.btn-disabled{
+  background:var(--sunken);color:var(--ink3);border-color:var(--line);
+  cursor:not-allowed;transform:none!important;
+}
+
+/* Responsive */
+@media (max-width:1023px){
+  .hero-grid,.split-grid,.profiles-grid,.faq-grid{grid-template-columns:1fr;gap:36px}
+  .steps-grid{grid-template-columns:1fr;gap:24px}
+  .pricing-cards{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .wrap{padding:0 20px}
+  .nav-links,.nav-sep{display:none}
+  .menu-btn{display:inline-flex}
+  .band-canvas,.band-surface,.band-wash,.band-ink{padding:48px 0}
+  .hero-band{padding:40px 0 52px}
+  .btn-row{flex-direction:column;align-items:stretch}
+  .btn{width:100%}
+  .mac-strip{grid-template-columns:1fr;gap:10px}
+  .profile-row{grid-template-columns:36px 1fr;gap:8px 12px}
+  .profile-row p{grid-column:2}
+  .matrix th,.matrix td{padding:12px 8px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#main">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0E0E10"/>
+        <path d="M9 21l5-6 4 3 5-7" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>NAVI Gold Desk</span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#setup">Setup</a>
+        <a href="#desk">The desk</a>
+        <a href="#profiles">Risk profiles</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Use dark mode">
+        <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <a href="#setup">Setup</a>
+    <a href="#desk">The desk</a>
+    <a href="#profiles">Risk profiles</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Band 1: Hero -->
+  <section class="band-canvas hero-band" id="hero-preview">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Native Mac app · Beta</p>
+        <h1>Trade Gold with your limits in sight.</h1>
+        <p class="lede">Practise straight away in Paper Mode. Check the news guard and your daily loss limit before you connect MetaTrader 5.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-open-trial>
+            <span>Try it for 7 days</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <a class="btn btn-outline" href="#setup">See how it works</a>
+        </div>
+        <p class="disclosure" data-billing-disclosure>Card required. After 7 days, we'll charge $19 plus any tax and renew monthly at that rate. Cancel before the trial ends to pay nothing.</p>
+      </div>
+
+      <div>
+        <div class="mac-window" role="img" aria-label="Example Gold desk in Paper Mode. The daily limit is unset and new orders are paused for news.">
+          <div class="mac-bar">
+            <div class="mac-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="mac-title">NAVI Gold Desk</span>
+            <span class="mac-mode">Paper Mode</span>
+          </div>
+          <div class="mac-head">
+            <div class="mac-sym">
+              <strong>Gold</strong>
+              <span class="mono">XAUUSD</span>
+            </div>
+            <span class="pill-warn mono">WAIT</span>
+          </div>
+          <div class="mac-chart">
+            <svg viewBox="0 0 540 180" fill="none" aria-hidden="true">
+              <line x1="0" y1="36" x2="540" y2="36" stroke="var(--line)" stroke-width="1"/>
+              <line x1="0" y1="90" x2="540" y2="90" stroke="var(--line)" stroke-width="1"/>
+              <line x1="0" y1="144" x2="540" y2="144" stroke="var(--line)" stroke-width="1"/>
+              <g stroke="var(--ink)" stroke-width="1.5">
+                <line x1="28" y1="88" x2="28" y2="132"/><rect x="23" y="98" width="10" height="22" fill="var(--surface)"/>
+                <line x1="50" y1="80" x2="50" y2="124"/><rect x="45" y="90" width="10" height="20" fill="var(--ink)"/>
+                <line x1="72" y1="74" x2="72" y2="116"/><rect x="67" y="82" width="10" height="22" fill="var(--surface)"/>
+                <line x1="94" y1="84" x2="94" y2="128"/><rect x="89" y="96" width="10" height="20" fill="var(--ink)"/>
+                <line x1="116" y1="96" x2="116" y2="146"/><rect x="111" y="108" width="10" height="26" fill="var(--ink)"/>
+                <line x1="138" y1="108" x2="138" y2="152"/><rect x="133" y="120" width="10" height="20" fill="var(--ink)"/>
+                <line x1="160" y1="102" x2="160" y2="144"/><rect x="155" y="114" width="10" height="18" fill="var(--surface)"/>
+                <line x1="182" y1="90" x2="182" y2="130"/><rect x="177" y="100" width="10" height="20" fill="var(--surface)"/>
+                <line x1="204" y1="76" x2="204" y2="118"/><rect x="199" y="88" width="10" height="20" fill="var(--surface)"/>
+                <line x1="226" y1="68" x2="226" y2="108"/><rect x="221" y="78" width="10" height="18" fill="var(--ink)"/>
+                <line x1="248" y1="74" x2="248" y2="112"/><rect x="243" y="84" width="10" height="16" fill="var(--surface)"/>
+                <line x1="270" y1="58" x2="270" y2="100"/><rect x="265" y="68" width="10" height="22" fill="var(--surface)"/>
+                <line x1="292" y1="48" x2="292" y2="90"/><rect x="287" y="58" width="10" height="20" fill="var(--surface)"/>
+                <line x1="314" y1="56" x2="314" y2="98"/><rect x="309" y="66" width="10" height="22" fill="var(--ink)"/>
+                <line x1="336" y1="66" x2="336" y2="112"/><rect x="331" y="78" width="10" height="22" fill="var(--ink)"/>
+                <line x1="358" y1="78" x2="358" y2="122"/><rect x="353" y="90" width="10" height="20" fill="var(--ink)"/>
+                <line x1="380" y1="70" x2="380" y2="112"/><rect x="375" y="80" width="10" height="20" fill="var(--surface)"/>
+                <line x1="402" y1="62" x2="402" y2="104"/><rect x="397" y="72" width="10" height="20" fill="var(--surface)"/>
+                <line x1="424" y1="54" x2="424" y2="96"/><rect x="419" y="64" width="10" height="18" fill="var(--surface)"/>
+                <line x1="446" y1="64" x2="446" y2="106"/><rect x="441" y="74" width="10" height="20" fill="var(--ink)"/>
+                <line x1="468" y1="74" x2="468" y2="114"/><rect x="463" y="84" width="10" height="18" fill="var(--ink)"/>
+                <line x1="490" y1="68" x2="490" y2="108"/><rect x="485" y="78" width="10" height="18" fill="var(--surface)"/>
+                <line x1="512" y1="76" x2="512" y2="116"/><rect x="507" y="86" width="10" height="18" fill="var(--ink)"/>
+              </g>
+            </svg>
+          </div>
+          <div class="mac-strip">
+            <div>
+              <div class="mac-stat-lbl">Risk profile</div>
+              <div class="mac-stat-val">Balanced</div>
+            </div>
+            <div>
+              <div class="mac-stat-lbl">Daily loss limit</div>
+              <div class="mac-stat-val">Not set</div>
+            </div>
+            <div>
+              <div class="mac-stat-lbl">News guard</div>
+              <div class="mac-stat-val warn">Paused for news</div>
+            </div>
+          </div>
+        </div>
+        <p class="caption">Illustration of Paper Mode. No live prices or orders.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2: Setup -->
+  <section class="band-wash" id="setup">
+    <div class="wrap">
+      <p class="eyebrow">Setup</p>
+      <h2>From checkout to your first practice trade</h2>
+      <div class="steps-grid">
+        <div class="step-col">
+          <div class="step-head">
+            <span class="step-num mono">01</span>
+            <h3>Start your trial</h3>
+          </div>
+          <p class="body-sm">Review the price and first payment date. Add your card, then download the Mac app.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-head">
+            <span class="step-num mono">02</span>
+            <h3>Sign in by email</h3>
+          </div>
+          <p class="body-sm">Enter the six-digit code we email you. Read the terms, risk disclosure and licence, then confirm you agree.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-head">
+            <span class="step-num mono">03</span>
+            <h3>Choose how to start</h3>
+          </div>
+          <p class="body-sm">Open Paper Mode, watch in Signal-Only or pair an MT5 Demo account with a separate six-digit code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: Inside the desk -->
+  <section class="band-surface" id="desk">
+    <div class="wrap split-grid">
+      <div>
+        <p class="eyebrow">Inside the desk</p>
+        <h2>See why trading paused.</h2>
+        <p class="lede">Check the Gold outlook at a glance. A separate message explains when a guard has put new orders on hold.</p>
+        <div class="pause-card">
+          <div class="pause-top">
+            <span>Paper Mode</span>
+            <span class="mono">XAUUSD</span>
+          </div>
+          <div class="pause-body">
+            <div class="pause-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+            </div>
+            <div>
+              <h3>Paused for news</h3>
+              <p class="body-sm">New orders are on hold.</p>
+            </div>
+          </div>
+        </div>
+        <p class="caption">Example of a pause in Paper Mode.</p>
+      </div>
+
+      <div class="guard-list">
+        <div class="guard-row">
+          <h3>Daily loss limit</h3>
+          <p class="body-sm">Choose when to stop for the day. Once you reach your daily loss limit, the desk blocks new trades.</p>
+        </div>
+        <div class="guard-row">
+          <h3>News guard</h3>
+          <p class="body-sm">Around scheduled news, the desk can pause new orders and show you why.</p>
+        </div>
+        <div class="guard-row">
+          <h3>If your subscription ends</h3>
+          <p class="body-sm">You can still close trades you opened through the desk. Existing protections stay on while those trades are open.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 4: Risk profiles -->
+  <section class="band-canvas" id="profiles">
+    <div class="wrap profiles-grid">
+      <div>
+        <p class="eyebrow">Risk profiles</p>
+        <h2>Pick a profile.<br>Set your own limits.</h2>
+        <p class="lede">Try each profile in Paper Mode with the same daily loss limit. If you trade with a firm, check its rules before using the desk.</p>
+      </div>
+      <div>
+        <div class="profile-row">
+          <div class="bars" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+          <span class="profile-name">Conservative</span>
+          <p class="body-sm">For a more cautious approach.</p>
+        </div>
+        <div class="profile-row">
+          <div class="bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></div>
+          <span class="profile-name">Balanced</span>
+          <p class="body-sm">The middle of the three profiles.</p>
+        </div>
+        <div class="profile-row">
+          <div class="bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+          <span class="profile-name">Active</span>
+          <p class="body-sm">For a higher appetite for risk.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 5: Founding Beta Pricing Matrix -->
+  <section class="band-surface" id="pricing">
+    <div class="wrap">
+      <div class="pricing-head">
+        <div>
+          <p class="eyebrow">Founding beta pricing</p>
+          <h2>Try the desk before your first payment</h2>
+          <p class="lede">Start in Paper Mode. Set a daily limit and see what happens when trading pauses.</p>
+        </div>
+        <div class="billing-switch" role="group" aria-label="Billing interval">
+          <button type="button" id="bill-monthly" aria-pressed="true">Monthly</button>
+          <button type="button" id="bill-annual" aria-pressed="false">Annual · Save 16.7%</button>
+        </div>
+      </div>
+
+      <div class="pricing-cards">
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <h3>Web preview</h3>
+              <span class="mono" style="font-size:13px;color:var(--ink3)">No card</span>
+            </div>
+            <p class="p-price mono">$0</p>
+            <p class="p-sub">See the chart and a news pause without signing in.</p>
+          </div>
+          <div>
+            <a class="btn btn-outline" href="#hero-preview" style="width:100%">See the example</a>
+          </div>
+        </div>
+
+        <div class="p-card featured">
+          <div>
+            <div class="p-top">
+              <h3>NAVI Gold Desk</h3>
+              <span class="p-badge">7 days free</span>
+            </div>
+            <p class="p-price mono" id="plan-price">$19 a month</p>
+            <p class="p-sub mono" id="plan-sub">Billed monthly after your 7-day trial.</p>
+            <p class="p-note">Keep your founding rate while your subscription stays active.</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" data-open-trial style="width:100%">
+              <span>Try it for 7 days</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <p class="p-meta" data-billing-disclosure>Card required. After 7 days, we'll charge $19 plus any tax and renew monthly at that rate. Cancel before the trial ends to pay nothing.</p>
+            <p class="p-meta">Stripe handles your payment. You'll see the total with any tax before you confirm.</p>
+            <a class="p-link" href="https://app.zuurohq.com/billing" rel="noopener noreferrer">Manage trial or billing</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th scope="col">What you get</th>
+              <th scope="col">Web preview · $0</th>
+              <th scope="col">Desk · 7-day trial, then your chosen plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gold on your Mac</td>
+              <td>See an example</td>
+              <td>Open the chart and check the outlook</td>
+            </tr>
+            <tr>
+              <td>Paper + Demo</td>
+              <td>Illustration only</td>
+              <td>Paper by default, with optional MT5 Demo</td>
+            </tr>
+            <tr>
+              <td>Signal-Only</td>
+              <td>See a sample</td>
+              <td>Watch without sending orders</td>
+            </tr>
+            <tr>
+              <td>Live MT5 orders</td>
+              <td>Unavailable</td>
+              <td>Off until you separately accept live trading risk in the app</td>
+            </tr>
+            <tr>
+              <td>Risk profiles</td>
+              <td>Compare the three profiles</td>
+              <td>Choose Conservative, Balanced or Active</td>
+            </tr>
+            <tr>
+              <td>Guards</td>
+              <td>See an example pause</td>
+              <td>Set a daily loss limit and check news pauses</td>
+            </tr>
+            <tr>
+              <td>Billing</td>
+              <td>No card or account</td>
+              <td>Card required · Monthly or annual · Cancel in the app or on the web</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 6: FAQ -->
+  <section class="band-canvas" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>Before you start</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a1">
+            <span>Do I need a broker to practise?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" class="v"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-panel" id="faq-a1" hidden>You can start in Paper Mode without a broker or pair an MT5 Demo account if you have one.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a2">
+            <span>Can I place live orders?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" class="v"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-panel" id="faq-a2" hidden>Paper and Demo are the default, and live MT5 orders require you to tick a separate risk acceptance box in the app.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a3">
+            <span>Can I just watch?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" class="v"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-panel" id="faq-a3" hidden>Signal-Only shows the Gold outlook without sending orders to your broker.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a4">
+            <span>Can I lose more than my daily limit?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" class="v"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-panel" id="faq-a4" hidden>Yes, a pause on new trades cannot stop losses on open trades.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a5">
+            <span>When will I pay?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" class="v"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-panel" id="faq-a5" hidden>Unless you cancel first, your card is charged after seven days and your plan renews automatically each month or year until you cancel.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a6">
+            <span>How do I cancel without the app?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" class="v"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-panel" id="faq-a6" hidden>Open <a href="https://app.zuurohq.com/billing" rel="noopener noreferrer">Manage trial or billing</a>, sign in by email and choose Cancel subscription.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 7: Bottom Conversion Banner -->
+  <section class="band-ink">
+    <div class="wrap cta-row">
+      <div>
+        <h2>Open the desk. Set a limit. Practise.</h2>
+        <p class="disclosure" data-billing-disclosure>Card required. After 7 days, we'll charge $19 plus any tax and renew monthly at that rate. Cancel before the trial ends to pay nothing.</p>
+      </div>
+      <button type="button" class="btn btn-ink-inv" data-open-trial>
+        <span>Try it for 7 days</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- Band 8: Footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Self-directed Gold trading software for Mac.</p>
+    <p>Paper and Demo by default. Live MT5 orders require separate in-app risk acceptance.</p>
+    <p>Trading can lead to losses. Educational only. Not investment advice.</p>
+    <p>NAVI Gold Desk by Zuuro HQ. All Rights Reserved | ZuuroHQ</p>
+  </div>
+</footer>
+
+<!-- Trial Review Preview Modal -->
+<div class="modal-backdrop" id="trial-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="trial-modal-title">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow" style="margin-bottom:4px">Founding Beta · Preview</p>
+        <h2 id="trial-modal-title" style="font-size:26px;margin:0">Review your 7-day trial</h2>
+      </div>
+      <button type="button" class="modal-close" id="trial-close" aria-label="Close trial review">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="summary-list">
+      <div class="summary-row"><span>Due today</span><strong class="mono">$0.00</strong></div>
+      <div class="summary-row"><span>First payment</span><strong class="mono" id="m-first">$19.00 + tax (in 7 days)</strong></div>
+      <div class="summary-row"><span>Then</span><strong class="mono" id="m-then">$19.00 / month</strong></div>
+      <div class="summary-row"><span>Cancel before</span><strong class="mono" id="m-cancel">7 days from checkout</strong></div>
+      <div class="summary-row"><span>How to cancel</span><strong><a href="https://app.zuurohq.com/billing" rel="noopener noreferrer">app.zuurohq.com/billing</a></strong></div>
+    </div>
+    <p class="body-sm" style="font-size:14px">Add a card to start your trial. Your subscription starts automatically at the price shown above unless you cancel before the trial ends.</p>
+    <div class="preview-callout">Beta draft preview: Stripe checkout opens when commercial billing launches. No card is collected on this page.</div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="trial-dismiss" style="min-height:46px;padding:0 20px">Close preview</button>
+      <button type="button" class="btn btn-disabled" disabled style="min-height:46px;padding:0 22px">Checkout opens at launch</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("theme-toggle");
+  var moonIcon = document.getElementById("theme-icon-moon");
+  var sunIcon = document.getElementById("theme-icon-sun");
+
+  function isDark(){
+    var explicit = root.getAttribute("data-theme");
+    if (explicit === "dark") return true;
+    if (explicit === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncThemeUI(){
+    var dark = isDark();
+    moonIcon.hidden = dark;
+    sunIcon.hidden = !dark;
+    themeBtn.setAttribute("aria-label", dark ? "Use light mode" : "Use dark mode");
+  }
+  syncThemeUI();
+  themeBtn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("navi_theme", next); } catch(e) {}
+    syncThemeUI();
+  });
+
+  var menuBtn = document.getElementById("menu-toggle");
+  var mobileNav = document.getElementById("mobile-nav");
+  menuBtn.addEventListener("click", function(){
+    var open = mobileNav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "Close menu" : "Menu";
+  });
+  mobileNav.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click", function(){
+      mobileNav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "Menu";
+    });
+  });
+
+  var billMonthly = document.getElementById("bill-monthly");
+  var billAnnual = document.getElementById("bill-annual");
+  var planPrice = document.getElementById("plan-price");
+  var planSub = document.getElementById("plan-sub");
+  var disclosures = document.querySelectorAll("[data-billing-disclosure]");
+  var mFirst = document.getElementById("m-first");
+  var mThen = document.getElementById("m-then");
+  var mCancel = document.getElementById("m-cancel");
+  var currentInterval = "monthly";
+
+  function formatCancelDate(){
+    var d = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    return "If you start now: " + d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  }
+  function setIntervalMode(mode){
+    currentInterval = mode;
+    var annual = mode === "annual";
+    billMonthly.setAttribute("aria-pressed", String(!annual));
+    billAnnual.setAttribute("aria-pressed", String(annual));
+    planPrice.textContent = annual ? "$190 a year" : "$19 a month";
+    planSub.textContent = annual ? "$15.83 a month on average · Save $38 a year" : "Billed monthly after your 7-day trial.";
+    var disc = annual
+      ? "Card required. After 7 days, we'll charge $190 plus any tax and renew yearly at that rate. Cancel before the trial ends to pay nothing."
+      : "Card required. After 7 days, we'll charge $19 plus any tax and renew monthly at that rate. Cancel before the trial ends to pay nothing.";
+    disclosures.forEach(function(el){ el.textContent = disc; });
+    mFirst.textContent = annual ? "$190.00 + tax (in 7 days)" : "$19.00 + tax (in 7 days)";
+    mThen.textContent = annual ? "$190.00 / year" : "$19.00 / month";
+    mCancel.textContent = formatCancelDate();
+  }
+  billMonthly.addEventListener("click", function(){ setIntervalMode("monthly"); });
+  billAnnual.addEventListener("click", function(){ setIntervalMode("annual"); });
+  setIntervalMode("monthly");
+
+  document.querySelectorAll(".faq-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var expanded = btn.getAttribute("aria-expanded") === "true";
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      btn.setAttribute("aria-expanded", String(!expanded));
+      panel.hidden = expanded;
+      var v = btn.querySelector(".v");
+      if (v) v.style.display = expanded ? "" : "none";
+    });
+  });
+
+  var modalWrap = document.getElementById("trial-modal");
+  var closeBtn = document.getElementById("trial-close");
+  var dismissBtn = document.getElementById("trial-dismiss");
+  var lastTrigger = null;
+
+  function openModal(trigger){
+    lastTrigger = trigger || document.activeElement;
+    setIntervalMode(currentInterval);
+    modalWrap.hidden = false;
+    closeBtn.focus();
+  }
+  function closeModal(){
+    modalWrap.hidden = true;
+    if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+  }
+  document.querySelectorAll("[data-open-trial]").forEach(function(btn){
+    btn.addEventListener("click", function(){ openModal(btn); });
+  });
+  closeBtn.addEventListener("click", closeModal);
+  dismissBtn.addEventListener("click", closeModal);
+  modalWrap.addEventListener("click", function(e){ if (e.target === modalWrap) closeModal(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") {
+      if (!modalWrap.hidden) { closeModal(); return; }
+      if (mobileNav.classList.contains("open")) {
+        mobileNav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "Menu";
+        menuBtn.focus();
+      }
+      return;
+    }
+    if (e.key === "Tab" && !modalWrap.hidden) {
+      var focusables = Array.prototype.slice.call(
+        modalWrap.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      );
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
