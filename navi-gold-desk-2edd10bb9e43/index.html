@@ -741,7 +741,7 @@ h3{
             </button>
             <p class="p-meta" data-billing-disclosure>Card required. After 7 days, we'll charge $19 plus any tax and renew monthly at that rate. Cancel before the trial ends to pay nothing.</p>
             <p class="p-meta">Stripe handles your payment. You'll see the total with any tax before you confirm.</p>
-            <a class="p-link" href="https://app.zuurohq.com/billing" rel="noopener noreferrer">Manage trial or billing</a>
+            <a class="p-link" href="https://navi-gold-cloud-brain.crt-metacopier-translator.workers.dev/billing" rel="noopener noreferrer">Manage trial or billing</a>
           </div>
         </div>
       </div>
@@ -845,7 +845,7 @@ h3{
             <span>How do I cancel without the app?</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" class="v"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-panel" id="faq-a6" hidden>Open <a href="https://app.zuurohq.com/billing" rel="noopener noreferrer">Manage trial or billing</a>, sign in by email and choose Cancel subscription.</div>
+          <div class="faq-panel" id="faq-a6" hidden>Open <a href="https://navi-gold-cloud-brain.crt-metacopier-translator.workers.dev/billing" rel="noopener noreferrer">Manage trial or billing</a>, sign in by email and choose Cancel subscription.</div>
         </div>
       </div>
     </div>
@@ -893,13 +893,14 @@ h3{
       <div class="summary-row"><span>First payment</span><strong class="mono" id="m-first">$19.00 + tax (in 7 days)</strong></div>
       <div class="summary-row"><span>Then</span><strong class="mono" id="m-then">$19.00 / month</strong></div>
       <div class="summary-row"><span>Cancel before</span><strong class="mono" id="m-cancel">7 days from checkout</strong></div>
-      <div class="summary-row"><span>How to cancel</span><strong><a href="https://app.zuurohq.com/billing" rel="noopener noreferrer">app.zuurohq.com/billing</a></strong></div>
+      <div class="summary-row"><span>How to cancel</span><strong><a href="https://navi-gold-cloud-brain.crt-metacopier-translator.workers.dev/billing" rel="noopener noreferrer">Manage trial or billing</a></strong></div>
     </div>
     <p class="body-sm" style="font-size:14px">Add a card to start your trial. Your subscription starts automatically at the price shown above unless you cancel before the trial ends.</p>
-    <div class="preview-callout">Beta draft preview: Stripe checkout opens when commercial billing launches. No card is collected on this page.</div>
+    <div class="preview-callout">Founding Beta live prototype: sign in with your beta email on the billing portal to manage your 7-day trial, or download the Mac app directly.</div>
     <div class="modal-actions">
-      <button type="button" class="btn btn-outline" id="trial-dismiss" style="min-height:46px;padding:0 20px">Close preview</button>
-      <button type="button" class="btn btn-disabled" disabled style="min-height:46px;padding:0 22px">Checkout opens at launch</button>
+      <button type="button" class="btn btn-outline" id="trial-dismiss" style="min-height:46px;padding:0 18px">Close</button>
+      <a class="btn btn-outline" href="https://navi-gold-cloud-brain.crt-metacopier-translator.workers.dev/download/NAVI-Gold-Desk-latest.dmg" rel="noopener noreferrer" style="min-height:46px;padding:0 18px">Download Mac App (.dmg)</a>
+      <a id="trial-start-link" class="btn btn-primary" href="https://navi-gold-cloud-brain.crt-metacopier-translator.workers.dev/billing?interval=monthly" rel="noopener noreferrer" style="min-height:46px;padding:0 22px">Start 7-Day Trial &amp; Manage Billing</a>
     </div>
   </div>
 </div>
@@ -954,6 +955,7 @@ h3{
   var mFirst = document.getElementById("m-first");
   var mThen = document.getElementById("m-then");
   var mCancel = document.getElementById("m-cancel");
+  var trialStartLink = document.getElementById("trial-start-link");
   var currentInterval = "monthly";
 
   function formatCancelDate(){
@@ -974,6 +976,9 @@ h3{
     mFirst.textContent = annual ? "$190.00 + tax (in 7 days)" : "$19.00 + tax (in 7 days)";
     mThen.textContent = annual ? "$190.00 / year" : "$19.00 / month";
     mCancel.textContent = formatCancelDate();
+    if (trialStartLink) {
+      trialStartLink.href = "https://navi-gold-cloud-brain.crt-metacopier-translator.workers.dev/billing?interval=" + (annual ? "annual" : "monthly");
+    }
   }
   billMonthly.addEventListener("click", function(){ setIntervalMode("monthly"); });
   billAnnual.addEventListener("click", function(){ setIntervalMode("annual"); });
